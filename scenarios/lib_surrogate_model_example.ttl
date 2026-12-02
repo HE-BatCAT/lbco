@@ -12,8 +12,8 @@
 @prefix xs: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/batcat/scenarios/lib_surrogate_model_example> dcterms:title "BatCAT core ontologies: LiB Surrogate model example"^^xs:string ;
-  owl:versionInfo "version 0.1.2"^^xs:string ;
-  dcterms:modified "2026-12-01"^^xs:string ;
+  owl:versionInfo "version 0.1.3"^^xs:string ;
+  dcterms:modified "2026-12-02"^^xs:string ;
   owl:imports <https://w3id.org/batcat/higher> ;
   owl:imports <https://w3id.org/batcat/modelling> ;
   owl:imports <https://w3id.org/batcat/manufacturing> ;
@@ -49,7 +49,7 @@ ex:NMBU_LIB_GRU_FORMATION_TO_AGEING_MODEL a lbco:model_parametrization ;
    lbco:is_data_driven true ;
    lbco:is_physics_based true ;
    lbco:is_model_for lbco:ageing_process ; # process
-   lbco:is_model_for lbco:full_cell ; # object # TO SEE: OK?
+   lbco:is_model_for lbco:full_cell ; # object 
    lbco:has_action_type lbco:PREDICT , 
    			lbco:INTERPOLATE ;
    lbco:has_applicability_range_info """Valid only within the training conditions of the synthetic dataset:
@@ -109,7 +109,7 @@ ex:NMBU_LIB_PATCH_ATTENTION_FORMATION_TO_AGEING_MODEL a lbco:model_parametrizati
    lbco:is_data_driven true ;
    lbco:is_physics_based true ;
    lbco:is_model_for lbco:ageing_process ; # process
-   lbco:is_model_for lbco:full_cell ; # object # TO SEE: OK?
+   lbco:is_model_for lbco:full_cell ; # object 
    lbco:has_action_type lbco:PREDICT , 
    			lbco:INTERPOLATE ;
    lbco:has_applicability_range_info """Valid only within the training conditions of the synthetic dataset:
@@ -144,6 +144,7 @@ ex:PATCH_ATTENTION_MODEL_VALIDATION_PROCESS a lbco:model_validation_process ;
 
 ex:SIMULATION_1 a lbco:simulation ;
    rdfs:label "Surrogate-assisted formation protocol recommendation"^^xs:string ;
+   rdfs:comment "A multi-criteria optimiser (MCO) uses the surrogate to explore the Design Space of Formation Protocols"^^xs:string ; 
    rdfs:comment """Ranks candidate formation protocols for a 5 Ah NMC532/graphite cell. Each candidate is
    defined by four parameters: formation charge C-rate, formation discharge C-rate, rest time between charge
    and discharge, and number of formation cycles. For each candidate, PyBaMM simulates the pre-step and the
@@ -151,12 +152,12 @@ ex:SIMULATION_1 a lbco:simulation ;
    (PatchAttention by default, or GRU) then predicts capacity, plating loss, SEI loss and resistance at ageing cycles 1 and 500,
    so no ageing simulation is needed. Each objective is min-max normalised over all candidates and combined with weights:
    formation time 0.25, final capacity 0.20, capacity fade 0.25, plating growth 0.10, SEI growth 0.10, resistance growth 0.10. Lower
-   scores are better. The best protocols are reported and can be verified with a full PyBaMM ageing simulation.""" ^^xs:string ; # TO SEE: TOO LONG TEXT?
+   scores are better. The best protocols are reported and can be verified with a full PyBaMM ageing simulation."""^^xs:string ; 
    lbco:has_input [a lbco:charge_current] ,
    		  [a lbco:discharge_current] ,
 		  [a lbco:temperature] ,
-		  [a lbco:number_of_cycles] , # TO DO: ADD more
-		  [a lbco:rest_time_between_cycles] ; # TO DO: ADD more   
+		  [a lbco:number_of_cycles] , 
+		  [a lbco:rest_time_between_cycles] ; # TO DO: ADD more inputs   
    lbco:has_output [a lbco:full_cell_capacity] , # TO SEE: should be further specified. TO DO: ADD more outputs
 		   [a lbco:formation_time] ;
    lbco:has_input [a ex:nmbu_surrogate_model] ;
@@ -211,9 +212,9 @@ ex:DFN_MODEL_MOHTAT_2020 a lbco:physics_based_model ;
    a lbco:sei_formation_model ;
    a lbco:ageing_model ;
    lbco:has_granularity_level osmo:CONTINUUM ;
+   lbco:has_physical_equation_type osmo:INDIVIDUAL_OF_PE_TYPE_CO.6 ; # osmo:pe_type_continuum_reaction_kinetics
    rdfs:seeAlso "https://doi.org/10.1149/1945-7111/aba5d1"^^xs:anyURI ;
    rdfs:seeAlso lbco:P2D_CELL_MODEL .
-#   lbco:has_physical_equation_type osmo:XXX; # TODO: ADD and uncomment
 
 ex:PYBAMM a lbco:software ;
    rdfs:label "PyBaMM" ;
