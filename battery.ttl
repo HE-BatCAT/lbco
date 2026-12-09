@@ -15,7 +15,7 @@
 
 <https://w3id.org/batcat/battery> dcterms:title "BatCAT core ontologies: module for Lithium Ion and Redox Flow Batteries"^^xs:string ;
   owl:versionInfo "version 0.8.5"^^xs:string ;
-  dcterms:modified "2026-11-24"^^xs:string ;
+  dcterms:modified "2026-12-01"^^xs:string ;
   dcterms:created "2025"^^xs:string ;
   owl:imports <https://w3id.org/batcat/higher> ,
   			  <https://w3id.org/batcat/manufacturing> ,
@@ -650,7 +650,7 @@ lbco:open_circuit_voltage a owl:Class ;
 lbco:full_cell_open_circuit_voltage a owl:Class ;
      rdfs:subClassOf lbco:open_circuit_voltage .
 
-# Additional quantities from D3.1 data / October 20206 updates
+# Additional quantities from D3.1 data / October 2026 updates
 
 lbco:separator_porosity a owl:Class ;
      rdfs:subClassOf lbco:physical_quantity ;
@@ -945,6 +945,7 @@ lbco:forming a owl:Class ;
         rdfs:label "Forming" ;
 	skos:altLabel "SEI Forming" ;
 	skos:altLabel "SEI Formation" ;
+	rdfs:comment "Formation of the Solid Electrolyte Interphase (SEI)"^^xs:string ;
 	rdfs:subClassOf lbco:lib_manufacturing_process_step ;
 	rdfs:subClassOf [a owl:Restriction ;
         owl:onProperty lbco:follows_directly ;
