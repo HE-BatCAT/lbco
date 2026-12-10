@@ -37,6 +37,12 @@ with a focus on Industry 5.0 cell manufacturing and addressing BatCAT use-cases.
   I. E. Castelli, S. Drvarič Talian, P. Dubatouka, M. El Bahnasawi, L. Liu, C. Nieto-Draghi, S. Stephan,
   I. T. Todorov, N. Vizcaino, X. Zhang, & M. T. Horsch (2025). BatCAT deliverable 4.4: Semantic artefacts,
   schema alignments and mappings. BatCAT consortium. [https://doi.org/10.5281/zenodo.18059132]"""^^xs:string ;
+  dcterms:bibliographicCitation """S. Chiacchiera, M. Gebser, G. Goldbeck, D. Toti, F. Al Machot, M. Bashir,
+  M. El Bahnasawi, I. E. Castelli, S. Drvarič Talian, P. Dubatouka, N. Fleck, L. Liu, C. Nieto-Draghi, M. Petit,
+  L. S. W. Samarathunga, S. Stephan, I. T. Todorov, N. Vizcaino, X. Zhang, M. T. Horsch (2026).
+  Ontologies for Digital Twins in Battery Manufacturing: Re-use and Development. In: Proceedings of FOIS 2026
+  Satellite Events: Ontology Showcase, Demonstrations, Early Career Symposium, and Project Exhibitions, volume 4342.
+  CEUR-WS. [https://ceur-ws.org/Vol-4342/paper1.pdf]"""^^xs:string ;  
   rdfs:comment """The authors acknowledge funding from the European Union's Horizon Europe research and
 innovation programme under grant agreement no. 101137725, Battery Cell Assembly Twin (BatCAT)."""^^xs:string .
 

@@ -29,6 +29,12 @@
   I. E. Castelli, S. Drvarič Talian, P. Dubatouka, M. El Bahnasawi, L. Liu, C. Nieto-Draghi, S. Stephan,
   I. T. Todorov, N. Vizcaino, X. Zhang, & M. T. Horsch (2025). BatCAT deliverable 4.4: Semantic artefacts,
   schema alignments and mappings. BatCAT consortium. [https://doi.org/10.5281/zenodo.18059132]"""^^xs:string ;
+  dcterms:bibliographicCitation """S. Chiacchiera, M. Gebser, G. Goldbeck, D. Toti, F. Al Machot, M. Bashir,
+  M. El Bahnasawi, I. E. Castelli, S. Drvarič Talian, P. Dubatouka, N. Fleck, L. Liu, C. Nieto-Draghi, M. Petit,
+  L. S. W. Samarathunga, S. Stephan, I. T. Todorov, N. Vizcaino, X. Zhang, M. T. Horsch (2026).
+  Ontologies for Digital Twins in Battery Manufacturing: Re-use and Development. In: Proceedings of FOIS 2026
+  Satellite Events: Ontology Showcase, Demonstrations, Early Career Symposium, and Project Exhibitions, volume 4342.
+  CEUR-WS. [https://ceur-ws.org/Vol-4342/paper1.pdf]"""^^xs:string ;
   dcterms:contributor "Martin T. Horsch (ORCID 0000-0002-9464-6739)"^^xs:string ;
   dcterms:contributor "Gerhard Goldbeck (ORCID 0000-0002-4181-2852)"^^xs:string ;
   dcterms:contributor "Fadi Al Machot (ORCID 0000-0002-1239-9261)"^^xs:string ;
