@@ -60,7 +60,8 @@
 ### Location of EMMO elements ###############################################################
 # emmo:Software			disciplines/computerscience		EMMO_8681074a_e225_4e38_b586_e85b0f43ce38
 
-# emmo:Data				perspectives/contrast			EMMO_3e7add3d_e6ed_489a_a796_8e31fef9b490	
+# emmo:Data				perspectives/contrast			EMMO_3e7add3d_e6ed_489a_a796_8e31fef9b490
+# emmo:Device			(EMMO 1.0.2)					EMMO_494b372c_cfdf_47d3_a4de_5e037c540de8	
 # emmo:Material			perspectives/contrast			EMMO_4207e895_8b83_4318_996a_72cfb32acd94
 
 # emmo:Role				perspectives/holistic			EMMO_4f226cf3_6d02_4d35_8566_a9e641bc6ff3
@@ -128,6 +129,9 @@ lbco:agent rdfs:subClassOf emmo:EMMO_2480b72b_db8d_460f_9a5f_c2912f979046 .
 
 # emmo:Data
 lbco:data owl:equivalentClass emmo:EMMO_3e7add3d_e6ed_489a_a796_8e31fef9b490 .
+
+# emmo:Device (a manufactured product made for a given function)
+lbco:device rdfs:subClassOf emmo:EMMO_494b372c_cfdf_47d3_a4de_5e037c540de8 .
 
 # emmo:Material
 lbco:material owl:equivalentClass emmo:EMMO_4207e895_8b83_4318_996a_72cfb32acd94 .

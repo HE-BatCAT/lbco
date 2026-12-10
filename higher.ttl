@@ -46,10 +46,12 @@ lbco:agent a owl:Class ;
     rdfs:comment "An entity that has the capability to act"^^xs:string .    
 
 lbco:human_agent a owl:Class ;
-    rdfs:label "Human agent" .
+    rdfs:label "Human agent" ;
+    rdfs:subClassOf lbco:agent . # explicit, also entailed by owl:disjointUnionOf (for RDFS reasoners)
 
 lbco:machine_agent a owl:Class ;
-    rdfs:label "Machine agent" .
+    rdfs:label "Machine agent" ;
+    rdfs:subClassOf lbco:agent . # explicit, also entailed by owl:disjointUnionOf (for RDFS reasoners)
 
 lbco:data a owl:Class ;
     rdfs:label "Data" .

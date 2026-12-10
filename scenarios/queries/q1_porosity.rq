@@ -1,0 +1,21 @@
+# Q1 - Porosity of the porous components (positive/negative electrode, separator) of each cell.
+# Needs reasoning (SL): lbco:electrode_porosity and lbco:separator_porosity are subclasses of lbco:porosity.
+# Data: scenarios/lib_cell_example.ttl + all_LBCO_modules_combined/all_lbco_modules_combined.ttl
+
+PREFIX lbco: <https://w3id.org/batcat#>
+PREFIX dqv:  <http://www.w3.org/ns/dqv#>
+
+select distinct ?cell_ID ?component ?component_ID ?porosity
+where {
+  values ?component { lbco:positive_electrode lbco:negative_electrode lbco:separator }
+  ?assembly a lbco:assemblying ;
+            lbco:has_output ?cell ;
+            lbco:has_input  ?comp .
+  ?cell lbco:has_ID ?cell_ID .
+  ?comp a ?component ;
+        lbco:has_ID ?component_ID ;
+        lbco:has_property ?p .
+  ?p a lbco:porosity ;
+     dqv:hasQualityMeasurement/dqv:value ?porosity .
+}
+order by ?cell_ID ?component

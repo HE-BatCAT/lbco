@@ -46,10 +46,12 @@ lbco:agent a owl:Class ;
     rdfs:comment "An entity that has the capability to act"^^xs:string .    
 
 lbco:human_agent a owl:Class ;
-    rdfs:label "Human agent" .
+    rdfs:label "Human agent" ;
+    rdfs:subClassOf lbco:agent . # explicit, also entailed by owl:disjointUnionOf (for RDFS reasoners)
 
 lbco:machine_agent a owl:Class ;
-    rdfs:label "Machine agent" .
+    rdfs:label "Machine agent" ;
+    rdfs:subClassOf lbco:agent . # explicit, also entailed by owl:disjointUnionOf (for RDFS reasoners)
 
 lbco:data a owl:Class ;
     rdfs:label "Data" .
@@ -408,9 +410,10 @@ lbco:sensor a owl:Class ; # TODO: connect to SSN/SOSA
      rdfs:label "Sensor" ;
      rdfs:subClassOf lbco:device .     
 
-lbco:actuator a owl:Class ; # TODO: connect to SSN/SOSA. TOSEE: duplicated in Manufacturing module
+lbco:actuator a owl:Class ; # TODO: connect to SSN/SOSA. Same axioms as in Manufacturing module
      rdfs:label "Actuator" ;
-     rdfs:subClassOf lbco:device .     
+     rdfs:subClassOf lbco:device , lbco:machine_agent ;
+     rdfs:comment "A device that can act (performs_action); hence a machine agent."^^xs:string .     
 
 ### Object Properties ###
 
@@ -508,9 +511,10 @@ lbco:sensor a owl:Class ; # TODO: connect to SSN/SOSA. TO SEE: duplicated in Cha
      rdfs:comment """In the SOSA (Sensor, Observation, Sample, and Actuator) Ontology, a device that responds to a physical stimulus
      and generates a result"""^^xs:string .     
 
-lbco:actuator a owl:Class ; # TODO: connect to SSN/SOSA. TO SEE: duplicated in Characterization module
+lbco:actuator a owl:Class ; # TODO: connect to SSN/SOSA. Same axioms as in Characterization module
      rdfs:label "Actuator" ;
-     rdfs:subClassOf lbco:agent .
+     rdfs:subClassOf lbco:device , lbco:machine_agent ;
+     rdfs:comment "A device that can act (performs_action); hence a machine agent."^^xs:string .
 
 lbco:manufacturing_process a owl:Class ;
      rdfs:label "Manufacturing process" ;
@@ -2134,7 +2138,7 @@ lbco:coating_speed a owl:Class ;
 
 lbco:wet_coating_gap a owl:Class ;
      rdfs:label "Wet coating gap" ;
-     skos:atlLabel "Wet coating thickness" ;
+     skos:altLabel "Wet coating thickness" ;
      rdfs:subClassOf lbco:physical_quantity . 
 
 lbco:coating_targeted_area_capacity a owl:Class ;

@@ -1,0 +1,18 @@
+# Q3 - Consistency check: electrodes used as input of more than one assembly (a punched electrode
+# belongs to one coin cell). Needs reasoning: lbco:positive/negative_electrode are subclasses of lbco:electrode.
+# Data: scenarios/lib_cell_example.ttl + all_LBCO_modules_combined/all_lbco_modules_combined.ttl
+
+PREFIX lbco: <https://w3id.org/batcat#>
+
+select ?electrode_ID (count(distinct ?cell) as ?n_cells)
+       (group_concat(distinct ?cell_ID; separator=", ") as ?cells)
+where {
+  ?assembly a lbco:assemblying ;
+            lbco:has_input  ?electrode ;
+            lbco:has_output ?cell .
+  ?electrode a lbco:electrode ;
+             lbco:has_ID ?electrode_ID .
+  ?cell lbco:has_ID ?cell_ID .
+}
+group by ?electrode_ID
+having (count(distinct ?cell) > 1)

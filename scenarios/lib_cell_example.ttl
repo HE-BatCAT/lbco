@@ -1,130 +1,699 @@
+# =====================================================================================
+# BatCAT – LIB cell example (instances), version 0.3.0 – tested on Stardog 7.4.1
+# Source: test-metadata-cells.n3, cross-checked against the IFPEN LIMS exports
+# (LBCO experiments/CEL-26-399..402: cell, assembly, characterization, components,
+# analyses JSON + raw cycling CSV). Load together with all_lbco_modules_combined.ttl
+# (corrected version: altLabel typo, actuator, explicit agent subclasses).
+#
+# SYNTAX / MODELLING FIXES (errors of the instance file)
+#  F1  IRIs written as strings turned into IRIs; F2 AGT-xx / IPFEN typos in IRIs;
+#  F3  undeclared classes (cell_minimum_voltage, characterization_process) replaced;
+#  F4  PROPERTY_C3_* retyped to full_cell_maximum_voltage; F5 computedOn/unitMeasure
+#      moved into the dqv:QualityMeasurement; F6 header; metrics cleaned (ex:length,
+#      ex:composition, no data-quality dimensions); assemblies no longer take their own
+#      output cell as input.
+#
+# DATA FIXES – instance file disagreed with the LIMS (LIMS value used)
+#  D1  CEL-26-400 cathode ELO-26-194 (file: ELO_26_400); anode ELO-26-195 (file: ELO_26_199);
+#      separator AGT-24-10377 (file: AGT-25-1312).
+#  D2  AGT-24-10377 is an Al2O3-coated PE separator, not PP/PE/PP.
+#  D3  CEL-26-402 characterized in PRF-26-418 (file: merged into PRF-26-414).
+#  D4  Forming records MA-26-1563/1565/1567/1571 for all four cells (file: only one,
+#      on CEL-26-404); SETTING_2/3/4 linked to assembly/forming.
+#  D5  Charging current in A (file: MicroA); electrode has_ID "ELO-" (file: "CEL-");
+#      electrolyte composition from PRC-25-321 (file: copy of separator thickness).
+#
+# SOURCE (LIMS / experiment) PROBLEMS – reproduced by the file, see rdfs:comment
+#  S1  CEL-26-401/402 (LFP): LIMS cell record says Vmin 3.80 / Vmax 4.20 V, raw data show
+#      2.5-3.8 V -> corrected here from raw data.
+#  S2  ELO-26-195 used as anode in two cells (CEL-26-399 and CEL-26-400): to be checked.
+#  S3  Tested cells registered as new LIMS samples CEL-26-404/405/406/408 (origin of CEL_26_404).
+#  S4  Cell "Electrical Capacity" (PROPERTY_C1_*) is the theoretical cathode capacity.
+#
+# PROVENANCE
+#  dqv:computedOn of PROPERTY_C1_* points to ex:LIMS_RECORD_CEL_26_xxx (dcat:Distribution):
+#  the LIMS JSON inside D1.3_Repository.zip (BatCAT D1.3, https://doi.org/10.5281/zenodo.21040207),
+#  with its path (spdx:fileName) and MD5 (spdx:checksum), the latter being the distribution
+#  identifier used in the D1.3 DCAT catalogue (HE-BatCAT/lbcopaper-supporting-data).
+# =====================================================================================
+
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
 @prefix ex: <https://w3id.org/batcat/scenarios/lib_cell_example#> .
-
-@prefix lbco: <https://w3id.org/batcat#> . 
-@prefix dc: <http://purl.org/dc/elements/1.1/> .
-@prefix dcterms: <http://purl.org/dc/terms/> .  
-#@prefix mod: <https://w3id.org/mod#> .
+@prefix lbco: <https://w3id.org/batcat#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .  
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sdmxa: <http://purl.org/linked-data/sdmx/2009/attribute#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
-@prefix xs: <http://www.w3.org/2001/XMLSchema#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://w3id.org/batcat/scenarios/lib_cell_example> dcterms:title "BatCAT core ontologies: LIB cell example"^^xs:string ;
-  owl:versionInfo "version 0.2.0"^^xs:string ;
-  dcterms:modified "2026-11-12"^^xs:string ;
-  owl:imports <https://w3id.org/batcat/higher> ;
-  owl:imports <https://w3id.org/batcat/manufacturing> ;
-  owl:imports <https://w3id.org/batcat/characterization> ;
-  owl:imports <https://w3id.org/batcat/battery> ;
-  dcterms:creator "Silvia Chiacchiera (ORCID 0000-0003-0422-7870)"^^xs:string ;
-  dcterms:creator "Martin Petit (ORCID 0000-0002-4226-6689)"^^xs:string ;
-  dcterms:creator "Noel Vizcaino (ORCID 0000-0001-7608-9484)"^^xs:string ;
-  dcterms:contributor "Martin T. Horsch (ORCID 0000-0002-9464-6739)"^^xs:string ;
-  dcterms:contributor "Gerhard Goldbeck (ORCID 0000-0002-4181-2852)"^^xs:string ;
-  dcterms:contributor "Daniele Toti (ORCID 0000-0002-9668-6961)"^^xs:string ;
-  dcterms:license "https://www.gnu.org/licenses/lgpl-3.0.en.html"^^xs:anyURI ;
-#  dcterms:description """The aim of BatCAT core ontologies is covering all needed aspects of the battery domain,
-#with a focus on Industry 5.0 cell manufacturing and addressing BatCAT use-cases."""^^xs:string ;
-#  dcterms:bibliographicCitation ""^^xs:string ;
-  rdfs:comment """The authors acknowledge funding from the European Union's Horizon Europe research and
-innovation programme under grant agreement no. 101137725, Battery Cell Assembly Twin (BatCAT)."""^^xs:string .
-
-ex:IFPEN_LIB_CEL_26_399 a lbco:full_cell ;
-    lbco:has_ID "CEL-26-399"^^xs:string ; #code in [cell_name].json
-#    a lbco:physical_object . # entailed
-    lbco:has_property ex:PROPERTY_C1 ;
-    lbco:has_property ex:PROPERTY_C2 ;
-    lbco:has_property ex:PROPERTY_C3 .
-
-ex:PROPERTY_C1 a lbco:full_cell_capacity ; # TODO: assign value and unit. It is : 2.28 mAh . # P9513 in [cell_name].json
-   rdfs:comment "Value and unit: 2.28 mAh"^^xs:string .
-ex:PROPERTY_C2 a lbco:cell_minimum_voltage ; # TODO: assign value and unit. It is : 2.50 V . # P9483 in [cell_name].json
-   rdfs:comment "Value and unit: 2.50 V "^^xs:string .
-ex:PROPERTY_C3 a lbco:cell_maximum_voltage ; # TODO: assign value and unit. It is : 4.20 V . # P9481 in [cell_name].json
-   rdfs:comment "Value and unit: 4.20 V "^^xs:string .
-
-ex:IFPEN_LIB_ELO_26_193 a lbco:positive_electrode ;
-    lbco:has_ID "ELO-26-193"^^xs:string ;
-    lbco:has_property ex:PROPERTY_1 ;
-    lbco:has_property ex:PROPERTY_2 .
-
-ex:IFPEN_LIB_ELO_26_195 a lbco:negative_electrode ;
-    lbco:has_ID "ELO-26-195"^^xs:string ;
-    lbco:has_property ex:PROPERTY_3 ;
-    lbco:has_property ex:PROPERTY_4 .
-
-ex:PROPERTY_1 a lbco:electrode_porosity ; # TODO: assign value and unit. It is :40 %. # P9247 in components/[electrode].json
-   rdfs:comment "Value and unit: 40 %"^^xs:string .
-ex:PROPERTY_2 a lbco:electrode_surface_area ; # TODO: assign value and unit. It is : 1.131 cm^2 . # P9191 in components/[electrode].json
-   rdfs:comment "Value and unit: 1.131 cm^2"^^xs:string .
-ex:PROPERTY_3 a lbco:electrode_porosity ; # TODO: assign value and unit. It is : 31 %. # P9247 in components/[electrode].json
-   rdfs:comment "Value and unit: 31 %"^^xs:string .
-ex:PROPERTY_4 a lbco:electrode_surface_area ; # TODO: assign value and unit. It is : 1.539cm^2 . # P9191 in components/[electrode].json
-   rdfs:comment "Value and unit: 1.539 cm^2"^^xs:string .
-
-ex:IFPEN_LIB_AGT_25_1312 a lbco:separator ;
-    lbco:has_ID "AGT-25-1312"^^xs:string ;
-    lbco:has_property ex:PROPERTY_5 ;
-    lbco:has_property ex:PROPERTY_6 ;
-    rdfs:comment "three-layer PP/PE/PP structure"^^xs:string . # P9355 in components/separator.json
-
-ex:PROPERTY_5 a lbco:separator_porosity ; # TODO: assign value and unit. It is : 39 %. # P9354 in components/separator.json
-   rdfs:comment "Value and unit: 39 %"^^xs:string .
-ex:PROPERTY_6 a lbco:separator_thickness ; # TODO: assign value and unit. It is : 25 micro m. # P9353 in components/separator.json
-   rdfs:comment "Value and unit: 25 micro m"^^xs:string .
-
-ex:IFPEN_LIB_PRC_25_321 a lbco:electrolyte ;
-    lbco:has_ID "PRC-25-321"^^xs:string ;
-    lbco:has_property ex:PROPERTY_7 .
-
-ex:PROPERTY_7 a lbco:electrolyte_composition ; # TODO: assign value and unit. It is : TO BE ADDED. # P167 in components/electrolyte.json ???
-   rdfs:comment "Value and unit: TO BE ADDED"^^xs:string .
-
-ex:IPFEN_PRP_26_1509 a lbco:assemblying ;
-#    a lbco:lib_manufacturing_process_step ; # entailed
-    lbco:has_ID "PRP-26-1509"^^xs:string ;
-    lbco:has_input ex:IFPEN_LIB_ELO_26_195 ; # P9261 in assembly_XXX.json
-    lbco:has_input ex:IFPEN_LIB_ELO_26_193 ; # P9262 in assembly_XXX.json
-    lbco:has_input ex:IFPEN_LIB_AGT_25_1312 ; # P9264 in assembly_XXX.json
-    lbco:has_input ex:IFPEN_LIB_PRC_25_321 ; # P9263 in assembly_XXX.json
-    lbco:has_output ex:IFPEN_LIB_CEL_26_399 ; # outgoing_samples in assembly_XXX.json
-    lbco:has_setting [a lbco:number_of_spacers; rdfs:comment "3 units (another way to express it, with a blank node)"^^xs:string] ; # value is: 3 units  # P9266
-#   lbco:has_setting [a lbco:electrolyte_volume] . # value is: 100 microliters  # P9265
-    lbco:has_setting ex:SETTING_1 ;
-    lbco:has_setting ex:SETTING_2 .
-
-ex:SETTING_1 a lbco:number_of_spacers ; # TODO: assign units and value. It is: 3 units  # P9266 in assembly_XXX.json
-   rdfs:comment "Value and unit: 3 units"^^xs:string ;
-   rdfs:comment "0.5 mm spacers"^^xs:string .
-ex:SETTING_2 a lbco:electrolyte_volume ; # TODO: assign units and value. It is 100 microliters  # P9265 in assembly_XXX.json # https://qudt.org/vocab/unit/MicroL 
-   rdfs:comment "Value and unit: 100 microliters"^^xs:string .
-
-ex:IFPEN_LIB_PRF_26_414 a lbco:characterization_measurement ;
-    lbco:has_ID "PRF-26-414"^^xs:string ; # code in characterization_XXX.json	
-#    lbco:has_participant ex:IFPEN_LIB_CEL_26_399 ; # NB: input/output are different, so we use has_input/has_output, rather than has_participant
-    lbco:has_input ex:IFPEN_LIB_CEL_26_399 ; # P1511 in characterization_XXX.json	
-    lbco:has_output ex:IFPEN_LIB_CEL_26_404 ; # outgoing_samples in characterization_XXX.json	
-    lbco:has_participant [a lbco:human_agent] ;
-    rdfs:comment "The characterization affects the cell, input and output are different"^^xs:string . # TO DO: specify how different?
-
-ex:IFPEN_LIB_CEL_26_404 a lbco:full_cell ;  
-    lbco:has_ID "CEL-26-404"^^xs:string . # outgoing_samples in characterization_XXX.json	
+<https://w3id.org/batcat/scenarios/lib_cell_example> a owl:Ontology ;
+    dcterms:contributor "Daniele Toti (ORCID 0000-0002-9668-6961)",
+        "Gerhard Goldbeck (ORCID 0000-0002-4181-2852)",
+        "Martin T. Horsch (ORCID 0000-0002-9464-6739)" ;
+    dcterms:creator "Martin Petit (ORCID 0000-0002-4226-6689)",
+        "Noel Vizcaino (ORCID 0000-0001-7608-9484)",
+        "Silvia Chiacchiera (ORCID 0000-0003-0422-7870)" ;
+    dcterms:license <https://www.gnu.org/licenses/lgpl-3.0.en.html> ;
+    dcterms:modified "2026-12-10"^^xsd:date ;
+    dcterms:title "BatCAT core ontologies: LIB cell example" ;
+    rdfs:comment """The authors acknowledge funding from the European Union's Horizon Europe research and
+innovation programme under grant agreement no. 101137725, Battery Cell Assembly Twin (BatCAT).""" ;
+    owl:imports <https://w3id.org/batcat/battery>,
+        <https://w3id.org/batcat/characterization>,
+        <https://w3id.org/batcat/higher>,
+        <https://w3id.org/batcat/manufacturing> ;
+    owl:versionInfo "version 0.3.0" .
 
 ex:IFPEN_LIB_FORMING_MA_26_1563 a lbco:forming ;
-    lbco:has_ID "MA-26-1563"^^xs:string ; # code in analyses/MA-26-1563/MA-26-1563.json # What is the path pattern, analyses/[Rodage code]/[Rodage code].json ?
+    lbco:has_ID "MA-26-1563" ;
+    lbco:has_input ex:IFPEN_LIB_CEL_26_399 ;
+    lbco:has_output ex:IFPEN_LIB_CEL_26_399 ;
     lbco:has_participant ex:HUMAN_1 ;
-    lbco:has_input ex:IFPEN_LIB_CEL_26_404 ;
-    lbco:has_output ex:IFPEN_LIB_CEL_26_404 ; # NB: if the cell changes, shouldn't we track it somehow for consistency?
-    lbco:has_setting ex:SETTING_3 ;
-    lbco:has_setting ex:SETTING_4 .
+    lbco:has_setting ex:SETTING_3_399,
+        ex:SETTING_4_399 .
 
-ex:SETTING_3 a lbco:temperature ; # TODO: assign units and value. It is:  # P5859 in analyses/MA-26-1563/MA-26-1563.json # What is the path pattern, analyses/[Rodage code]/[Rodage code].json ?
-   rdfs:comment "Value and unit: 25 degree Celsius"^^xs:string .
-ex:SETTING_4 a lbco:charging_current ; # P9996 in analyses/MA-26-1563/MA-26-1563.json # What is the path pattern, analyses/[Rodage code]/[Rodage code].json ?
-   rdfs:comment "Value and unit: 2.08E-04 A"^^xs:string .
+ex:IFPEN_LIB_FORMING_MA_26_1565 a lbco:forming ;
+    lbco:has_ID "MA-26-1565" ;
+    lbco:has_input ex:IFPEN_LIB_CEL_26_400 ;
+    lbco:has_output ex:IFPEN_LIB_CEL_26_400 ;
+    lbco:has_participant ex:HUMAN_1 ;
+    lbco:has_setting ex:SETTING_3_400,
+        ex:SETTING_4_400 .
+
+ex:IFPEN_LIB_FORMING_MA_26_1567 a lbco:forming ;
+    lbco:has_ID "MA-26-1567" ;
+    lbco:has_input ex:IFPEN_LIB_CEL_26_401 ;
+    lbco:has_output ex:IFPEN_LIB_CEL_26_401 ;
+    lbco:has_participant ex:HUMAN_1 ;
+    lbco:has_setting ex:SETTING_3_401,
+        ex:SETTING_4_401 .
+
+ex:IFPEN_LIB_FORMING_MA_26_1571 a lbco:forming ;
+    lbco:has_ID "MA-26-1571" ;
+    lbco:has_input ex:IFPEN_LIB_CEL_26_402 ;
+    lbco:has_output ex:IFPEN_LIB_CEL_26_402 ;
+    lbco:has_participant ex:HUMAN_1 ;
+    lbco:has_setting ex:SETTING_3_402,
+        ex:SETTING_4_402 .
+
+ex:IFPEN_LIB_PRF_26_414 a lbco:characterization_measurement ;
+    lbco:has_ID "PRF-26-414" ;
+    lbco:has_output ex:PROPERTY_C1_399 ;
+    lbco:has_participant ex:HUMAN_1,
+        ex:IFPEN_LIB_CEL_26_399 .
+
+ex:IFPEN_LIB_PRF_26_415 a lbco:characterization_measurement ;
+    lbco:has_ID "PRF-26-415" ;
+    lbco:has_output ex:PROPERTY_C1_400 ;
+    lbco:has_participant ex:HUMAN_1,
+        ex:IFPEN_LIB_CEL_26_400 .
+
+ex:IFPEN_LIB_PRF_26_416 a lbco:characterization_measurement ;
+    lbco:has_ID "PRF-26-416" ;
+    lbco:has_output ex:PROPERTY_C1_401 ;
+    lbco:has_participant ex:HUMAN_1,
+        ex:IFPEN_LIB_CEL_26_401 .
+
+ex:IFPEN_LIB_PRF_26_418 a lbco:characterization_measurement ;
+    lbco:has_ID "PRF-26-418" ;
+    lbco:has_output ex:PROPERTY_C1_402 ;
+    lbco:has_participant ex:HUMAN_1,
+        ex:IFPEN_LIB_CEL_26_402 .
+
+ex:IFPEN_PRP_26_1509 a lbco:assemblying ;
+    lbco:has_ID "PRP-26-1509" ;
+    lbco:has_input ex:IFPEN_LIB_AGT_25_1312,
+        ex:IFPEN_LIB_ELO_26_193,
+        ex:IFPEN_LIB_ELO_26_195,
+        ex:IFPEN_LIB_PRC_25_321 ;
+    lbco:has_output ex:IFPEN_LIB_CEL_26_399 ;
+    lbco:has_setting ex:SETTING_1_399,
+        ex:SETTING_2_399 .
+
+ex:IFPEN_PRP_26_1510 a lbco:assemblying ;
+    lbco:has_ID "PRP-26-1510" ;
+    lbco:has_input ex:IFPEN_LIB_AGT_24_10377,
+        ex:IFPEN_LIB_ELO_26_194,
+        ex:IFPEN_LIB_ELO_26_195,
+        ex:IFPEN_LIB_PRC_25_321 ;
+    lbco:has_output ex:IFPEN_LIB_CEL_26_400 ;
+    lbco:has_setting ex:SETTING_1_400,
+        ex:SETTING_2_400 .
+
+ex:IFPEN_PRP_26_1511 a lbco:assemblying ;
+    lbco:has_ID "PRP-26-1511" ;
+    lbco:has_input ex:IFPEN_LIB_AGT_25_1312,
+        ex:IFPEN_LIB_ELO_26_197,
+        ex:IFPEN_LIB_ELO_26_199,
+        ex:IFPEN_LIB_PRC_25_321 ;
+    lbco:has_output ex:IFPEN_LIB_CEL_26_401 ;
+    lbco:has_setting ex:SETTING_1_401,
+        ex:SETTING_2_401 .
+
+ex:IFPEN_PRP_26_1512 a lbco:assemblying ;
+    lbco:has_ID "PRP-26-1512" ;
+    lbco:has_input ex:IFPEN_LIB_AGT_24_10377,
+        ex:IFPEN_LIB_ELO_26_198,
+        ex:IFPEN_LIB_ELO_26_200,
+        ex:IFPEN_LIB_PRC_25_321 ;
+    lbco:has_output ex:IFPEN_LIB_CEL_26_402 ;
+    lbco:has_setting ex:SETTING_1_402,
+        ex:SETTING_2_402 .
+
+ex:IFPEN_LIB_ELO_26_193 a lbco:positive_electrode ;
+    lbco:has_ID "ELO-26-193" ;
+    lbco:has_property ex:PROPERTY_1_399,
+        ex:PROPERTY_2_399 .
+
+ex:IFPEN_LIB_ELO_26_194 a lbco:positive_electrode ;
+    lbco:has_ID "ELO-26-194" ;
+    lbco:has_property ex:PROPERTY_1_400,
+        ex:PROPERTY_2_400 .
+
+ex:IFPEN_LIB_ELO_26_197 a lbco:positive_electrode ;
+    lbco:has_ID "ELO-26-197" ;
+    lbco:has_property ex:PROPERTY_1_401,
+        ex:PROPERTY_2_401 .
+
+ex:IFPEN_LIB_ELO_26_198 a lbco:positive_electrode ;
+    lbco:has_ID "ELO-26-198" ;
+    lbco:has_property ex:PROPERTY_1_402,
+        ex:PROPERTY_2_402 .
+
+ex:IFPEN_LIB_ELO_26_199 a lbco:negative_electrode ;
+    lbco:has_ID "ELO-26-199" ;
+    lbco:has_property ex:PROPERTY_3_401,
+        ex:PROPERTY_4_401 .
+
+ex:IFPEN_LIB_ELO_26_200 a lbco:negative_electrode ;
+    lbco:has_ID "ELO-26-200" ;
+    lbco:has_property ex:PROPERTY_3_402,
+        ex:PROPERTY_4_402 .
+
+ex:LIMS_RECORD_CEL_26_399 a dcat:Distribution,
+        lbco:data ;
+    dcterms:format "application/json" ;
+    dcterms:identifier "CEL-26-399" ;
+    dcterms:isPartOf <https://doi.org/10.5281/zenodo.21040207> ;
+    dcterms:title "IFPEN LIMS record of cell CEL-26-399 (file in D1.3_Repository.zip, BatCAT D1.3)" ;
+    spdx:checksum [ a spdx:Checksum ;
+            spdx:algorithm spdx:checksumAlgorithm_md5 ;
+            spdx:checksumValue "9f9b19f495b1d64e2a576ff09217157b" ] ;
+    spdx:fileName "./LIB use-case/Full cell characterization/Full_Cells_IFPEN_2026-06-10_11h16min38s/CEL-26-399/CEL-26-399.json" ;
+    dcat:accessURL <https://doi.org/10.5281/zenodo.21040207> .
+
+ex:LIMS_RECORD_CEL_26_400 a dcat:Distribution,
+        lbco:data ;
+    dcterms:format "application/json" ;
+    dcterms:identifier "CEL-26-400" ;
+    dcterms:isPartOf <https://doi.org/10.5281/zenodo.21040207> ;
+    dcterms:title "IFPEN LIMS record of cell CEL-26-400 (file in D1.3_Repository.zip, BatCAT D1.3)" ;
+    spdx:checksum [ a spdx:Checksum ;
+            spdx:algorithm spdx:checksumAlgorithm_md5 ;
+            spdx:checksumValue "d968526b1b31c7a1157b20cd82c97481" ] ;
+    spdx:fileName "./LIB use-case/Full cell characterization/Full_Cells_IFPEN_2026-06-10_11h16min38s/CEL-26-400/CEL-26-400.json" ;
+    dcat:accessURL <https://doi.org/10.5281/zenodo.21040207> .
+
+ex:LIMS_RECORD_CEL_26_401 a dcat:Distribution,
+        lbco:data ;
+    dcterms:format "application/json" ;
+    dcterms:identifier "CEL-26-401" ;
+    dcterms:isPartOf <https://doi.org/10.5281/zenodo.21040207> ;
+    dcterms:title "IFPEN LIMS record of cell CEL-26-401 (file in D1.3_Repository.zip, BatCAT D1.3)" ;
+    spdx:checksum [ a spdx:Checksum ;
+            spdx:algorithm spdx:checksumAlgorithm_md5 ;
+            spdx:checksumValue "d395b76b826f7e390ca0f67c0f81d798" ] ;
+    spdx:fileName "./LIB use-case/Full cell characterization/Full_Cells_IFPEN_2026-06-10_11h16min38s/CEL-26-401/CEL-26-401.json" ;
+    dcat:accessURL <https://doi.org/10.5281/zenodo.21040207> .
+
+ex:LIMS_RECORD_CEL_26_402 a dcat:Distribution,
+        lbco:data ;
+    dcterms:format "application/json" ;
+    dcterms:identifier "CEL-26-402" ;
+    dcterms:isPartOf <https://doi.org/10.5281/zenodo.21040207> ;
+    dcterms:title "IFPEN LIMS record of cell CEL-26-402 (file in D1.3_Repository.zip, BatCAT D1.3)" ;
+    spdx:checksum [ a spdx:Checksum ;
+            spdx:algorithm spdx:checksumAlgorithm_md5 ;
+            spdx:checksumValue "1ca048ae6ecefea1c76bfc881c002a1f" ] ;
+    spdx:fileName "./LIB use-case/Full cell characterization/Full_Cells_IFPEN_2026-06-10_11h16min38s/CEL-26-402/CEL-26-402.json" ;
+    dcat:accessURL <https://doi.org/10.5281/zenodo.21040207> .
+
+ex:PROPERTY_1_399 a lbco:electrode_porosity ;
+    rdfs:comment "Value and unit: 40 %" ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            dqv:isMeasurementOf ex:ratio ;
+            dqv:value 4e-01 ] .
+
+ex:PROPERTY_1_400 a lbco:electrode_porosity ;
+    rdfs:comment "0..1 ratio" ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            dqv:isMeasurementOf ex:ratio ;
+            dqv:value 4e-01 ] .
+
+ex:PROPERTY_1_401 a lbco:electrode_porosity ;
+    rdfs:comment "0..1 ratio" ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            dqv:isMeasurementOf ex:ratio ;
+            dqv:value 4.1e-01 ] .
+
+ex:PROPERTY_1_402 a lbco:electrode_porosity ;
+    rdfs:comment "0..1 ratio" ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            dqv:isMeasurementOf ex:ratio ;
+            dqv:value 4.1e-01 ] .
+
+ex:PROPERTY_2_399 a lbco:electrode_surface_area ;
+    rdfs:comment "Value and unit: 1.131 cm^2" ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            sdmxa:unitMeasure unit:CentiM2 ;
+            dqv:isMeasurementOf ex:surface_area ;
+            dqv:value 1.131e+00 ] .
+
+ex:PROPERTY_2_400 a lbco:electrode_surface_area ;
+    rdfs:comment "cm^2" ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            sdmxa:unitMeasure unit:CentiM2 ;
+            dqv:isMeasurementOf ex:surface_area ;
+            dqv:value 1.131e+00 ] .
+
+ex:PROPERTY_2_401 a lbco:electrode_surface_area ;
+    rdfs:comment " cm^2" ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            sdmxa:unitMeasure unit:CentiM2 ;
+            dqv:isMeasurementOf ex:surface_area ;
+            dqv:value 1.131e+00 ] .
+
+ex:PROPERTY_2_402 a lbco:electrode_surface_area ;
+    rdfs:comment "cm^2" ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            sdmxa:unitMeasure unit:CentiM2 ;
+            dqv:isMeasurementOf ex:surface_area ;
+            dqv:value 1.131e+00 ] .
+
+ex:PROPERTY_3_399 a lbco:electrode_porosity ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            dqv:isMeasurementOf ex:ratio ;
+            dqv:value 3.1e-01 ] .
+
+ex:PROPERTY_3_400 a lbco:electrode_porosity ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            dqv:isMeasurementOf ex:ratio ;
+            dqv:value 3.1e-01 ] .
+
+ex:PROPERTY_3_401 a lbco:electrode_porosity ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            dqv:isMeasurementOf ex:ratio ;
+            dqv:value 3.1e-01 ] .
+
+ex:PROPERTY_3_402 a lbco:electrode_porosity ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            dqv:isMeasurementOf ex:ratio ;
+            dqv:value 3.1e-01 ] .
+
+ex:PROPERTY_4_399 a lbco:electrode_surface_area ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            sdmxa:unitMeasure unit:CentiM2 ;
+            dqv:isMeasurementOf ex:surface_area ;
+            dqv:value 1.539e+00 ] .
+
+ex:PROPERTY_4_400 a lbco:electrode_surface_area ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            sdmxa:unitMeasure unit:CentiM2 ;
+            dqv:isMeasurementOf ex:surface_area ;
+            dqv:value 1.539e+00 ] .
+
+ex:PROPERTY_4_401 a lbco:electrode_surface_area ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            sdmxa:unitMeasure unit:CentiM2 ;
+            dqv:isMeasurementOf ex:surface_area ;
+            dqv:value 1.539e+00 ] .
+
+ex:PROPERTY_4_402 a lbco:electrode_surface_area ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            sdmxa:unitMeasure unit:CentiM2 ;
+            dqv:isMeasurementOf ex:surface_area ;
+            dqv:value 1.539e+00 ] .
+
+ex:PROPERTY_5_399 a lbco:separator_porosity ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            dqv:isMeasurementOf ex:ratio ;
+            dqv:value 3.9e-01 ] .
+
+ex:PROPERTY_5_400 a lbco:separator_porosity ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            dqv:isMeasurementOf ex:ratio ;
+            dqv:value 4.4e-01 ] .
+
+ex:PROPERTY_5_401 a lbco:separator_porosity ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            dqv:isMeasurementOf ex:ratio ;
+            dqv:value 3.9e-01 ] .
+
+ex:PROPERTY_5_402 a lbco:separator_porosity ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            dqv:isMeasurementOf ex:ratio ;
+            dqv:value 4.4e-01 ] .
+
+ex:PROPERTY_6_399 a lbco:separator_thickness ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            sdmxa:unitMeasure unit:MicroM ;
+            dqv:isMeasurementOf ex:length ;
+            dqv:value 25 ] .
+
+ex:PROPERTY_6_400 a lbco:separator_thickness ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            sdmxa:unitMeasure unit:MicroM ;
+            dqv:isMeasurementOf ex:length ;
+            dqv:value 20 ] .
+
+ex:PROPERTY_6_401 a lbco:separator_thickness ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            sdmxa:unitMeasure unit:MicroM ;
+            dqv:isMeasurementOf ex:length ;
+            dqv:value 25 ] .
+
+ex:PROPERTY_6_402 a lbco:separator_thickness ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            sdmxa:unitMeasure unit:MicroM ;
+            dqv:isMeasurementOf ex:length ;
+            dqv:value 20 ] .
+
+ex:PROPERTY_7_399 a lbco:electrolyte_composition ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            dqv:isMeasurementOf ex:composition ;
+            dqv:value "1 M LiPF6 in EC:DMC 1:1 (v/v)" ] .
+
+ex:PROPERTY_7_400 a lbco:electrolyte_composition ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            dqv:isMeasurementOf ex:composition ;
+            dqv:value "1 M LiPF6 in EC:DMC 1:1 (v/v)" ] .
+
+ex:PROPERTY_7_401 a lbco:electrolyte_composition ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            dqv:isMeasurementOf ex:composition ;
+            dqv:value "1 M LiPF6 in EC:DMC 1:1 (v/v)" ] .
+
+ex:PROPERTY_7_402 a lbco:electrolyte_composition ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            dqv:isMeasurementOf ex:composition ;
+            dqv:value "1 M LiPF6 in EC:DMC 1:1 (v/v)" ] .
+
+ex:PROPERTY_C2_399 a lbco:full_cell_minimum_voltage ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            sdmxa:unitMeasure unit:V ;
+            dqv:isMeasurementOf ex:voltage ;
+            dqv:value 2.5e+00 ] .
+
+ex:PROPERTY_C2_400 a lbco:full_cell_minimum_voltage ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            sdmxa:unitMeasure unit:V ;
+            dqv:isMeasurementOf ex:voltage ;
+            dqv:value 2.5e+00 ] .
+
+ex:PROPERTY_C2_401 a lbco:full_cell_minimum_voltage ;
+    rdfs:comment "Corrected from raw cycling data (LFP, 2.5-3.8 V); the LIMS cell record wrongly reports min 3.80 V / max 4.20 V" ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            sdmxa:unitMeasure unit:V ;
+            dqv:isMeasurementOf ex:voltage ;
+            dqv:value 2.5e+00 ] .
+
+ex:PROPERTY_C2_402 a lbco:full_cell_minimum_voltage ;
+    rdfs:comment "Corrected from raw cycling data (LFP, 2.5-3.8 V); the LIMS cell record wrongly reports min 3.80 V / max 4.20 V" ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            sdmxa:unitMeasure unit:V ;
+            dqv:isMeasurementOf ex:voltage ;
+            dqv:value 2.5e+00 ] .
+
+ex:PROPERTY_C3_399 a lbco:full_cell_maximum_voltage ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            sdmxa:unitMeasure unit:V ;
+            dqv:isMeasurementOf ex:voltage ;
+            dqv:value 4.2e+00 ] .
+
+ex:PROPERTY_C3_400 a lbco:full_cell_maximum_voltage ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            sdmxa:unitMeasure unit:V ;
+            dqv:isMeasurementOf ex:voltage ;
+            dqv:value 4.2e+00 ] .
+
+ex:PROPERTY_C3_401 a lbco:full_cell_maximum_voltage ;
+    rdfs:comment "Corrected from raw cycling data (LFP, 2.5-3.8 V); the LIMS cell record wrongly reports min 3.80 V / max 4.20 V" ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            sdmxa:unitMeasure unit:V ;
+            dqv:isMeasurementOf ex:voltage ;
+            dqv:value 3.8e+00 ] .
+
+ex:PROPERTY_C3_402 a lbco:full_cell_maximum_voltage ;
+    rdfs:comment "Corrected from raw cycling data (LFP, 2.5-3.8 V); the LIMS cell record wrongly reports min 3.80 V / max 4.20 V" ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            sdmxa:unitMeasure unit:V ;
+            dqv:isMeasurementOf ex:voltage ;
+            dqv:value 3.8e+00 ] .
+
+ex:SETTING_1_399 a lbco:number_of_spacers ;
+    rdfs:comment "Number of 0.5 mm spacers" ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            dqv:isMeasurementOf ex:count ;
+            dqv:value 3 ] .
+
+ex:SETTING_1_400 a lbco:number_of_spacers ;
+    rdfs:comment "Number of 0.5 mm spacers" ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            dqv:isMeasurementOf ex:count ;
+            dqv:value 3 ] .
+
+ex:SETTING_1_401 a lbco:number_of_spacers ;
+    rdfs:comment "Number of 0.5 mm spacers" ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            dqv:isMeasurementOf ex:count ;
+            dqv:value 3 ] .
+
+ex:SETTING_1_402 a lbco:number_of_spacers ;
+    rdfs:comment "Number of 0.5 mm spacers" ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            dqv:isMeasurementOf ex:count ;
+            dqv:value 3 ] .
+
+ex:SETTING_2_399 a lbco:electrolyte_volume ;
+    rdfs:comment "Value and unit: 100 microliters" ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            sdmxa:unitMeasure unit:MicroL ;
+            dqv:isMeasurementOf ex:volume ;
+            dqv:value 100 ] .
+
+ex:SETTING_2_400 a lbco:electrolyte_volume ;
+    rdfs:comment "microliters" ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            sdmxa:unitMeasure unit:MicroL ;
+            dqv:isMeasurementOf ex:volume ;
+            dqv:value 100 ] .
+
+ex:SETTING_2_401 a lbco:electrolyte_volume ;
+    rdfs:comment "microliters" ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            sdmxa:unitMeasure unit:MicroL ;
+            dqv:isMeasurementOf ex:volume ;
+            dqv:value 100 ] .
+
+ex:SETTING_2_402 a lbco:electrolyte_volume ;
+    rdfs:comment "microliters" ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            sdmxa:unitMeasure unit:MicroL ;
+            dqv:isMeasurementOf ex:volume ;
+            dqv:value 100 ] .
+
+ex:SETTING_3_399 a lbco:temperature ;
+    rdfs:comment "degrees Celsius" ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            sdmxa:unitMeasure unit:DEG_C ;
+            dqv:isMeasurementOf ex:temperatureC ;
+            dqv:value 25 ] .
+
+ex:SETTING_3_400 a lbco:temperature ;
+    rdfs:comment "degrees Celsius" ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            sdmxa:unitMeasure unit:DEG_C ;
+            dqv:isMeasurementOf ex:temperatureC ;
+            dqv:value 25 ] .
+
+ex:SETTING_3_401 a lbco:temperature ;
+    rdfs:comment "degrees Celsius" ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            sdmxa:unitMeasure unit:DEG_C ;
+            dqv:isMeasurementOf ex:temperatureC ;
+            dqv:value 25 ] .
+
+ex:SETTING_3_402 a lbco:temperature ;
+    rdfs:comment "degrees Celsius" ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            sdmxa:unitMeasure unit:DEG_C ;
+            dqv:isMeasurementOf ex:temperatureC ;
+            dqv:value 25 ] .
+
+ex:SETTING_4_399 a lbco:charging_current ;
+    rdfs:comment "ampere (2.08e-04 A = 0.208 mA, about C/10)" ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            sdmxa:unitMeasure unit:A ;
+            dqv:isMeasurementOf ex:electricIntensity ;
+            dqv:value 2.08e-04 ] .
+
+ex:SETTING_4_400 a lbco:charging_current ;
+    rdfs:comment "ampere (2.08e-04 A = 0.208 mA, about C/10)" ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            sdmxa:unitMeasure unit:A ;
+            dqv:isMeasurementOf ex:electricIntensity ;
+            dqv:value 2.08e-04 ] .
+
+ex:SETTING_4_401 a lbco:charging_current ;
+    rdfs:comment "ampere (2.08e-04 A = 0.208 mA, about C/10)" ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            sdmxa:unitMeasure unit:A ;
+            dqv:isMeasurementOf ex:electricIntensity ;
+            dqv:value 2.08e-04 ] .
+
+ex:SETTING_4_402 a lbco:charging_current ;
+    rdfs:comment "ampere (2.08e-04 A = 0.208 mA, about C/10)" ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            sdmxa:unitMeasure unit:A ;
+            dqv:isMeasurementOf ex:electricIntensity ;
+            dqv:value 2.08e-04 ] .
+
+ex:IFPEN_LIB_AGT_24_10377 a lbco:separator ;
+    rdfs:comment "MTI single-side Al2O3-coated PE separator (16 um PE + 4 um Al2O3)" ;
+    lbco:has_ID "AGT-24-10377" ;
+    lbco:has_property ex:PROPERTY_5_400,
+        ex:PROPERTY_5_402,
+        ex:PROPERTY_6_400,
+        ex:PROPERTY_6_402 .
+
+ex:IFPEN_LIB_AGT_25_1312 a lbco:separator ;
+    rdfs:comment "Celgard 2325 trilayer PP/PE/PP, 25 um" ;
+    lbco:has_ID "AGT-25-1312" ;
+    lbco:has_property ex:PROPERTY_5_399,
+        ex:PROPERTY_5_401,
+        ex:PROPERTY_6_399,
+        ex:PROPERTY_6_401 .
+
+ex:IFPEN_LIB_ELO_26_195 a lbco:negative_electrode ;
+    rdfs:comment "LIMS lists ELO-26-195 as anode of both CEL-26-399 (PRP-26-1509) and CEL-26-400 (PRP-26-1510); ELO-26-196 never appears: possible LIMS entry error, to be checked" ;
+    lbco:has_ID "ELO-26-195" ;
+    lbco:has_property ex:PROPERTY_3_399,
+        ex:PROPERTY_3_400,
+        ex:PROPERTY_4_399,
+        ex:PROPERTY_4_400 .
+
+ex:PROPERTY_C1_399 a lbco:full_cell_capacity ;
+    rdfs:comment "Theoretical (cathode-limited) capacity, taken from the LIMS record of CEL-26-399 (see computedOn); not a measured value" ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            sdmxa:unitMeasure unit:MilliA-HR ;
+            dqv:computedOn ex:LIMS_RECORD_CEL_26_399 ;
+            dqv:isMeasurementOf ex:charge ;
+            dqv:value 2.28e+00 ] .
+
+ex:PROPERTY_C1_400 a lbco:full_cell_capacity ;
+    rdfs:comment "Theoretical (cathode-limited) capacity, taken from the LIMS record of CEL-26-400 (see computedOn); not a measured value" ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            sdmxa:unitMeasure unit:MilliA-HR ;
+            dqv:computedOn ex:LIMS_RECORD_CEL_26_400 ;
+            dqv:isMeasurementOf ex:charge ;
+            dqv:value 2.28e+00 ] .
+
+ex:PROPERTY_C1_401 a lbco:full_cell_capacity ;
+    rdfs:comment "Theoretical (cathode-limited) capacity, taken from the LIMS record of CEL-26-401 (see computedOn); not a measured value" ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            sdmxa:unitMeasure unit:MilliA-HR ;
+            dqv:computedOn ex:LIMS_RECORD_CEL_26_401 ;
+            dqv:isMeasurementOf ex:charge ;
+            dqv:value 2.09e+00 ] .
+
+ex:PROPERTY_C1_402 a lbco:full_cell_capacity ;
+    rdfs:comment "Theoretical (cathode-limited) capacity, taken from the LIMS record of CEL-26-402 (see computedOn); not a measured value" ;
+    dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
+            sdmxa:unitMeasure unit:MilliA-HR ;
+            dqv:computedOn ex:LIMS_RECORD_CEL_26_402 ;
+            dqv:isMeasurementOf ex:charge ;
+            dqv:value 2.09e+00 ] .
+
+ex:IFPEN_LIB_CEL_26_399 a lbco:full_cell ;
+    rdfs:comment "In the LIMS the tested cell is registered as CEL-26-404 (outgoing sample of the characterization, sample_ref of its analyses)" ;
+    lbco:has_ID "CEL-26-399" ;
+    lbco:has_property ex:PROPERTY_C1_399,
+        ex:PROPERTY_C2_399,
+        ex:PROPERTY_C3_399 .
+
+ex:IFPEN_LIB_CEL_26_400 a lbco:full_cell ;
+    rdfs:comment "In the LIMS the tested cell is registered as CEL-26-405 (outgoing sample of the characterization, sample_ref of its analyses)" ;
+    lbco:has_ID "CEL-26-400" ;
+    lbco:has_property ex:PROPERTY_C1_400,
+        ex:PROPERTY_C2_400,
+        ex:PROPERTY_C3_400 .
+
+ex:IFPEN_LIB_CEL_26_401 a lbco:full_cell ;
+    rdfs:comment "In the LIMS the tested cell is registered as CEL-26-406 (outgoing sample of the characterization, sample_ref of its analyses)" ;
+    lbco:has_ID "CEL-26-401" ;
+    lbco:has_property ex:PROPERTY_C1_401,
+        ex:PROPERTY_C2_401,
+        ex:PROPERTY_C3_401 .
+
+ex:IFPEN_LIB_CEL_26_402 a lbco:full_cell ;
+    rdfs:comment "In the LIMS the tested cell is registered as CEL-26-408 (outgoing sample of the characterization, sample_ref of its analyses)" ;
+    lbco:has_ID "CEL-26-402" ;
+    lbco:has_property ex:PROPERTY_C1_402,
+        ex:PROPERTY_C2_402,
+        ex:PROPERTY_C3_402 .
+
+ex:IFPEN_LIB_PRC_25_321 a lbco:electrolyte ;
+    rdfs:comment "Solvionic E001250, 1M LiPF6 dans DMC:EC (1:1 vol), lot L25032604" ;
+    lbco:has_ID "PRC-25-321" ;
+    lbco:has_property ex:PROPERTY_7_399,
+        ex:PROPERTY_7_400,
+        ex:PROPERTY_7_401,
+        ex:PROPERTY_7_402 .
+
+ex:charge a dqv:Metric ;
+    skos:definition "Electric charge (e.g., cell capacity)" ;
+    dqv:expectedDataType xsd:double .
+
+ex:composition a dqv:Metric ;
+    skos:definition "Chemical composition, as text" ;
+    dqv:expectedDataType xsd:string .
+
+ex:count a dqv:Metric ;
+    skos:definition "Number of items" ;
+    dqv:expectedDataType xsd:integer .
+
+ex:electricIntensity a dqv:Metric ;
+    skos:definition "Electric current" ;
+    dqv:expectedDataType xsd:double .
+
+ex:length a dqv:Metric ;
+    skos:definition "Length (e.g., thickness)" ;
+    dqv:expectedDataType xsd:double .
+
+ex:temperatureC a dqv:Metric ;
+    skos:definition "Temperature in Celsius" ;
+    dqv:expectedDataType xsd:double .
+
+ex:volume a dqv:Metric ;
+    skos:definition "Volume" ;
+    dqv:expectedDataType xsd:double .
 
 ex:HUMAN_1 a lbco:human_agent ;
-    lbco:has_ID "girodn"^^xs:string . # P4892 in analyses/MA-26-1563/MA-26-1563.json # What is the path pattern, analyses/[Rodage code]/[Rodage code].json ?
-    
-# ex:IFPEN_LIB_GITT_TEST_XXX a lbco:gitt_test .
+    lbco:has_ID "girodn" .
+
+ex:surface_area a dqv:Metric ;
+    skos:definition "Area of a surface" ;
+    dqv:expectedDataType xsd:double .
+
+ex:voltage a dqv:Metric ;
+    skos:definition "Electric potential" ;
+    dqv:expectedDataType xsd:double .
+
+ex:ratio a dqv:Metric ;
+    skos:definition "Dimensionless ratio between 0 and 1" ;
+    dqv:expectedDataType xsd:double .
+
