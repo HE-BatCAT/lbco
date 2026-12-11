@@ -27,8 +27,8 @@ Vertical modules:
 Battery specific modules:
 - Battery (LiB and RFB) (-> battery.ttl)
 
-For more details on the scope of each module, see [Overview of LBCO](overview.md). For
-convenience, a file containing all modules is given [here](all_LBCO_modules_combined/all_LBCO_modules_combined.ttl).
+For more details on the scope of each module, see [Overview of LBCO](overview.md). A container with pointers to all LBCO modules
+is given [here](batcat.ttl). For convenience, a file containing all modules is also given [here](all_LBCO_modules_combined/all_lbco_modules_combined.ttl).
 
 ## Mappings and alignments of LBCO
 
@@ -36,7 +36,7 @@ convenience, a file containing all modules is given [here](all_LBCO_modules_comb
 
 It contains alignments of LBCO higher.ttl module to top-level or mid-level external ontologies
 
-- Alignment to EMMO (-> alignment-with-ecb.ttl)
+- Alignment to EMMO (-> [awe.ttl](alignment/awe.ttl))
 - (Draft) Alignment to DOLCE-LITE (-> abdul.ttl) 
 - (Draft) Alignment to EMMO-LITE (-> abel.ttl)
 - (Draft) Alignment to EVMPO and VIPRS (-> abovemp.ttl)
@@ -69,4 +69,5 @@ The project timeframe is 2024-2027.
 
 ## Recommended literature citation
 
-S. Chiacchiera, M. Gebser, G. Goldbeck, M. Petit, D. Toti, F. Al Machot, I. E. Castelli, S. Drvarič Talian, P. Dubatouka, M. El Bahnasawi, L. Liu, C. Nieto-Draghi, S. Stephan, I. T. Todorov, N. Vizcaino, X. Zhang, & M. T. Horsch (2025). BatCAT deliverable 4.4: Semantic artefacts, schema alignments and mappings. BatCAT consortium. [DOI](https://doi.org/10.5281/zenodo.18059132)
+S. Chiacchiera, M. Gebser, G. Goldbeck, D. Toti, F. Al Machot, M. Bashir, M. El Bahnasawi, I. E. Castelli, S. Drvarič Talian, P. Dubatouka, N. Fleck, L. Liu, C. Nieto-Draghi, M. Petit, L. S. W. Samarathunga, S. Stephan, I. T. Todorov, N. Vizcaino, X. Zhang, M. T. Horsch (2026). Ontologies for Digital Twins in Battery Manufacturing: Re-use and Development. In: Proceedings of FOIS 2026 Satellite Events: Ontology Showcase, Demonstrations, Early Career Symposium, and Project Exhibitions, volume 4342. CEUR-WS. [[URL](https://ceur-ws.org/Vol-4342/paper1.pdf)]
+
