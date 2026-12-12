@@ -435,7 +435,7 @@ lbco:coating_speed a owl:Class ;
 
 lbco:wet_coating_gap a owl:Class ;
      rdfs:label "Wet coating gap" ;
-     skos:atlLabel "Wet coating thickness" ;
+     skos:altLabel "Wet coating thickness" ;
      rdfs:subClassOf lbco:physical_quantity . 
 
 lbco:coating_targeted_area_capacity a owl:Class ;

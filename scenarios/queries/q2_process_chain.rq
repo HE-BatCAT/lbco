@@ -1,0 +1,30 @@
+# Q2 - Process chain of each cell: assembly (electrolyte volume), forming (temperature, charging current)
+# and characterization test. Works with and without reasoning.
+# Data: scenarios/lib_cell_example.ttl + all_LBCO_modules_combined/all_lbco_modules_combined.ttl
+
+PREFIX lbco: <https://w3id.org/batcat#>
+PREFIX dqv:  <http://www.w3.org/ns/dqv#>
+
+select ?cell_ID ?assembly_ID ?electrolyte_uL ?forming_ID
+       ?forming_T_degC ?forming_I_A ?test_ID
+where {
+  ?assembly a lbco:assemblying ;
+            lbco:has_ID ?assembly_ID ;
+            lbco:has_output ?cell ;
+            lbco:has_setting ?vol .
+  ?vol a lbco:electrolyte_volume ;
+       dqv:hasQualityMeasurement/dqv:value ?electrolyte_uL .
+  ?cell lbco:has_ID ?cell_ID .
+  ?forming a lbco:forming ;
+           lbco:has_ID ?forming_ID ;
+           lbco:has_input ?cell ;
+           lbco:has_setting ?temp , ?curr .
+  ?temp a lbco:temperature ;
+        dqv:hasQualityMeasurement/dqv:value ?forming_T_degC .
+  ?curr a lbco:charging_current ;
+        dqv:hasQualityMeasurement/dqv:value ?forming_I_A .
+  ?test a lbco:characterization_measurement ;
+        lbco:has_ID ?test_ID ;
+        lbco:has_participant ?cell .
+}
+order by ?cell_ID

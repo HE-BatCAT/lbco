@@ -98,9 +98,10 @@ lbco:sensor a owl:Class ; # TODO: connect to SSN/SOSA
      rdfs:label "Sensor" ;
      rdfs:subClassOf lbco:device .     
 
-lbco:actuator a owl:Class ; # TODO: connect to SSN/SOSA. TOSEE: duplicated in Manufacturing module
+lbco:actuator a owl:Class ; # TODO: connect to SSN/SOSA. Same axioms as in Manufacturing module
      rdfs:label "Actuator" ;
-     rdfs:subClassOf lbco:device .     
+     rdfs:subClassOf lbco:device , lbco:machine_agent ;
+     rdfs:comment "A device that can act (performs_action); hence a machine agent."^^xs:string .     
 
 ### Object Properties ###
 

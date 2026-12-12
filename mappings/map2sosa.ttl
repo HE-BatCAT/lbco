@@ -25,7 +25,7 @@
   dcterms:description """Bridge between LBCO and SOSA. Together with the LBCO-EMMO alignment (alignment/awe.ttl)
   and the SOSA-EMMO alignment (https://w3id.org/sosa-emmo), it lets LBCO sensors, actuators, samples and
   sensor data inherit both the SOSA observation pattern and the corresponding EMMO semantics
-  (e.g. lbco:sensor is both an emmo:Object, via lbco:device, and an emmo:Observer, via sosa:Sensor)."""^^xs:string ;
+  (e.g. lbco:sensor is both an emmo:Device, via lbco:device, and an emmo:Observer, via sosa:Sensor)."""^^xs:string ;
   dcterms:bibliographicCitation """S. Chiacchiera, M. Gebser, G. Goldbeck, M. Petit, D. Toti, F. Al Machot,
   I. E. Castelli, S. Drvarič Talian, P. Dubatouka, M. El Bahnasawi, L. Liu, C. Nieto-Draghi, S. Stephan,
   I. T. Todorov, N. Vizcaino, X. Zhang, & M. T. Horsch (2025). BatCAT deliverable 4.4: Semantic artefacts,

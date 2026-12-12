@@ -1,0 +1,43 @@
+Fixed module axioms, aligned lbco:device to EMMO and added the four-cell LiB scenario and the corresponding SPARQL queries for the SWj paper.
+
+Ontology modules
+- higher.ttl: human_agent and machine_agent now explicitly rdfs:subClassOf
+  lbco:agent (previously entailed only via owl:disjointUnionOf, hence
+  invisible to RDFS reasoners).
+- characterization.ttl, manufacturing.ttl: lbco:actuator was a subclass of
+  lbco:device in one module and of lbco:agent in the other; it is now
+  subClassOf lbco:device and lbco:machine_agent in both.
+- battery.ttl: typo skos:atlLabel -> skos:altLabel (wet_coating_gap).
+- all_LBCO_modules_combined/all_lbco_modules_combined.ttl: regenerated with
+  the changes above (consistent with makefile concatenation).
+  Module version numbers left unchanged.
+
+Alignment and mappings
+- alignment/awe.ttl: new axiom lbco:device rdfs:subClassOf emmo:Device
+  (EMMO_494b372c_cfdf_47d3_a4de_5e037c540de8); awe now has 18 axioms
+  (12 on classes, 6 on object properties). HermiT: merged LBCO + awe +
+  EMMO 1.0.2-based ECB ontologies + SOSA + sosa-emmo + map2sosa is
+  consistent; all 31 classes under lbco:device are satisfiable.
+- mappings/map2sosa.ttl: comment updated (lbco:sensor is an emmo:Device
+  via lbco:device).
+
+Scenarios
+- scenarios/lib_cell_example.ttl (v0.3.0): replaced the single-cell example
+  with the four IFPEN LiB coin cells CEL-26-399..402, cross-checked against
+  the LIMS exports and raw cycling data:
+  * IRIs written as string literals turned into IRIs; duplicated IRIs
+    (AGT-..., IPFEN typo) normalized;
+  * undeclared classes replaced (cell_minimum_voltage ->
+    full_cell_minimum_voltage, characterization_process ->
+    characterization_measurement); C3 retyped full_cell_maximum_voltage;
+  * components, characterizations (PRF-26-414/415/416/418) and formings
+    (MA-26-1563/1565/1567/1571) aligned with the LIMS records;
+  * LFP cells 401/402: voltage window 2.5-3.8 V from raw data (LIMS
+    record reports 3.80/4.20 V);
+  * charging current unit A, electrolyte composition from PRC-25-321,
+    DQV metrics cleaned (no data-quality dimensions for physical values);
+  * dqv:computedOn -> LIMS records inside BatCAT D1.3
+    (https://doi.org/10.5281/zenodo.21040207), with path and MD5.
+- scenarios/queries/ (new): q1_porosity.rq, q2_process_chain.rq,
+  q3_shared_electrodes.rq, tested on Stardog 7.4.1 with SL reasoning
+  (12, 4 and 1 results), as shown in Sect. 5 of the SWj paper.
