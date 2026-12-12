@@ -51,14 +51,14 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/batcat/scenarios/lib_cell_example> a owl:Ontology ;
-    dcterms:contributor "Daniele Toti (ORCID 0000-0002-9668-6961)",
-        "Gerhard Goldbeck (ORCID 0000-0002-4181-2852)",
+    dcterms:contributor "Gerhard Goldbeck (ORCID 0000-0002-4181-2852)",
         "Martin T. Horsch (ORCID 0000-0002-9464-6739)" ;
     dcterms:creator "Martin Petit (ORCID 0000-0002-4226-6689)",
         "Noel Vizcaino (ORCID 0000-0001-7608-9484)",
-        "Silvia Chiacchiera (ORCID 0000-0003-0422-7870)" ;
+        "Silvia Chiacchiera (ORCID 0000-0003-0422-7870)",
+	"Daniele Toti (ORCID 0000-0002-9668-6961)" ;
     dcterms:license <https://www.gnu.org/licenses/lgpl-3.0.en.html> ;
-    dcterms:modified "2026-12-10"^^xsd:date ;
+    dcterms:modified "2026-12-12"^^xsd:date ;
     dcterms:title "BatCAT core ontologies: LIB cell example" ;
     rdfs:comment """The authors acknowledge funding from the European Union's Horizon Europe research and
 innovation programme under grant agreement no. 101137725, Battery Cell Assembly Twin (BatCAT).""" ;
@@ -245,321 +245,321 @@ ex:LIMS_RECORD_CEL_26_402 a dcat:Distribution,
 ex:PROPERTY_1_399 a lbco:electrode_porosity ;
     rdfs:comment "Value and unit: 40 %" ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
-            dqv:isMeasurementOf ex:ratio ;
+            dqv:isMeasurementOf ex:RATIO ;
             dqv:value 4e-01 ] .
 
 ex:PROPERTY_1_400 a lbco:electrode_porosity ;
     rdfs:comment "0..1 ratio" ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
-            dqv:isMeasurementOf ex:ratio ;
+            dqv:isMeasurementOf ex:RATIO ;
             dqv:value 4e-01 ] .
 
 ex:PROPERTY_1_401 a lbco:electrode_porosity ;
     rdfs:comment "0..1 ratio" ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
-            dqv:isMeasurementOf ex:ratio ;
+            dqv:isMeasurementOf ex:RATIO ;
             dqv:value 4.1e-01 ] .
 
 ex:PROPERTY_1_402 a lbco:electrode_porosity ;
     rdfs:comment "0..1 ratio" ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
-            dqv:isMeasurementOf ex:ratio ;
+            dqv:isMeasurementOf ex:RATIO ;
             dqv:value 4.1e-01 ] .
 
 ex:PROPERTY_2_399 a lbco:electrode_surface_area ;
     rdfs:comment "Value and unit: 1.131 cm^2" ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
             sdmxa:unitMeasure unit:CentiM2 ;
-            dqv:isMeasurementOf ex:surface_area ;
+            dqv:isMeasurementOf ex:AREA ;
             dqv:value 1.131e+00 ] .
 
 ex:PROPERTY_2_400 a lbco:electrode_surface_area ;
     rdfs:comment "cm^2" ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
             sdmxa:unitMeasure unit:CentiM2 ;
-            dqv:isMeasurementOf ex:surface_area ;
+            dqv:isMeasurementOf ex:AREA ;
             dqv:value 1.131e+00 ] .
 
 ex:PROPERTY_2_401 a lbco:electrode_surface_area ;
     rdfs:comment " cm^2" ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
             sdmxa:unitMeasure unit:CentiM2 ;
-            dqv:isMeasurementOf ex:surface_area ;
+            dqv:isMeasurementOf ex:AREA ;
             dqv:value 1.131e+00 ] .
 
 ex:PROPERTY_2_402 a lbco:electrode_surface_area ;
     rdfs:comment "cm^2" ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
             sdmxa:unitMeasure unit:CentiM2 ;
-            dqv:isMeasurementOf ex:surface_area ;
+            dqv:isMeasurementOf ex:AREA ;
             dqv:value 1.131e+00 ] .
 
 ex:PROPERTY_3_399 a lbco:electrode_porosity ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
-            dqv:isMeasurementOf ex:ratio ;
+            dqv:isMeasurementOf ex:RATIO ;
             dqv:value 3.1e-01 ] .
 
 ex:PROPERTY_3_400 a lbco:electrode_porosity ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
-            dqv:isMeasurementOf ex:ratio ;
+            dqv:isMeasurementOf ex:RATIO ;
             dqv:value 3.1e-01 ] .
 
 ex:PROPERTY_3_401 a lbco:electrode_porosity ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
-            dqv:isMeasurementOf ex:ratio ;
+            dqv:isMeasurementOf ex:RATIO ;
             dqv:value 3.1e-01 ] .
 
 ex:PROPERTY_3_402 a lbco:electrode_porosity ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
-            dqv:isMeasurementOf ex:ratio ;
+            dqv:isMeasurementOf ex:RATIO ;
             dqv:value 3.1e-01 ] .
 
 ex:PROPERTY_4_399 a lbco:electrode_surface_area ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
             sdmxa:unitMeasure unit:CentiM2 ;
-            dqv:isMeasurementOf ex:surface_area ;
+            dqv:isMeasurementOf ex:AREA ;
             dqv:value 1.539e+00 ] .
 
 ex:PROPERTY_4_400 a lbco:electrode_surface_area ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
             sdmxa:unitMeasure unit:CentiM2 ;
-            dqv:isMeasurementOf ex:surface_area ;
+            dqv:isMeasurementOf ex:AREA ;
             dqv:value 1.539e+00 ] .
 
 ex:PROPERTY_4_401 a lbco:electrode_surface_area ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
             sdmxa:unitMeasure unit:CentiM2 ;
-            dqv:isMeasurementOf ex:surface_area ;
+            dqv:isMeasurementOf ex:AREA ;
             dqv:value 1.539e+00 ] .
 
 ex:PROPERTY_4_402 a lbco:electrode_surface_area ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
             sdmxa:unitMeasure unit:CentiM2 ;
-            dqv:isMeasurementOf ex:surface_area ;
+            dqv:isMeasurementOf ex:AREA ;
             dqv:value 1.539e+00 ] .
 
 ex:PROPERTY_5_399 a lbco:separator_porosity ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
-            dqv:isMeasurementOf ex:ratio ;
+            dqv:isMeasurementOf ex:RATIO ;
             dqv:value 3.9e-01 ] .
 
 ex:PROPERTY_5_400 a lbco:separator_porosity ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
-            dqv:isMeasurementOf ex:ratio ;
+            dqv:isMeasurementOf ex:RATIO ;
             dqv:value 4.4e-01 ] .
 
 ex:PROPERTY_5_401 a lbco:separator_porosity ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
-            dqv:isMeasurementOf ex:ratio ;
+            dqv:isMeasurementOf ex:RATIO ;
             dqv:value 3.9e-01 ] .
 
 ex:PROPERTY_5_402 a lbco:separator_porosity ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
-            dqv:isMeasurementOf ex:ratio ;
+            dqv:isMeasurementOf ex:RATIO ;
             dqv:value 4.4e-01 ] .
 
 ex:PROPERTY_6_399 a lbco:separator_thickness ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
             sdmxa:unitMeasure unit:MicroM ;
-            dqv:isMeasurementOf ex:length ;
+            dqv:isMeasurementOf ex:LENGTH ;
             dqv:value 25 ] .
 
 ex:PROPERTY_6_400 a lbco:separator_thickness ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
             sdmxa:unitMeasure unit:MicroM ;
-            dqv:isMeasurementOf ex:length ;
+            dqv:isMeasurementOf ex:LENGTH ;
             dqv:value 20 ] .
 
 ex:PROPERTY_6_401 a lbco:separator_thickness ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
             sdmxa:unitMeasure unit:MicroM ;
-            dqv:isMeasurementOf ex:length ;
+            dqv:isMeasurementOf ex:LENGTH ;
             dqv:value 25 ] .
 
 ex:PROPERTY_6_402 a lbco:separator_thickness ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
             sdmxa:unitMeasure unit:MicroM ;
-            dqv:isMeasurementOf ex:length ;
+            dqv:isMeasurementOf ex:LENGTH ;
             dqv:value 20 ] .
 
 ex:PROPERTY_7_399 a lbco:electrolyte_composition ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
-            dqv:isMeasurementOf ex:composition ;
+            dqv:isMeasurementOf ex:COMPOSITION ;
             dqv:value "1 M LiPF6 in EC:DMC 1:1 (v/v)" ] .
 
 ex:PROPERTY_7_400 a lbco:electrolyte_composition ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
-            dqv:isMeasurementOf ex:composition ;
+            dqv:isMeasurementOf ex:COMPOSITION ;
             dqv:value "1 M LiPF6 in EC:DMC 1:1 (v/v)" ] .
 
 ex:PROPERTY_7_401 a lbco:electrolyte_composition ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
-            dqv:isMeasurementOf ex:composition ;
+            dqv:isMeasurementOf ex:COMPOSITION ;
             dqv:value "1 M LiPF6 in EC:DMC 1:1 (v/v)" ] .
 
 ex:PROPERTY_7_402 a lbco:electrolyte_composition ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
-            dqv:isMeasurementOf ex:composition ;
+            dqv:isMeasurementOf ex:COMPOSITION ;
             dqv:value "1 M LiPF6 in EC:DMC 1:1 (v/v)" ] .
 
 ex:PROPERTY_C2_399 a lbco:full_cell_minimum_voltage ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
             sdmxa:unitMeasure unit:V ;
-            dqv:isMeasurementOf ex:voltage ;
+            dqv:isMeasurementOf ex:VOLTAGE ;
             dqv:value 2.5e+00 ] .
 
 ex:PROPERTY_C2_400 a lbco:full_cell_minimum_voltage ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
             sdmxa:unitMeasure unit:V ;
-            dqv:isMeasurementOf ex:voltage ;
+            dqv:isMeasurementOf ex:VOLTAGE ;
             dqv:value 2.5e+00 ] .
 
 ex:PROPERTY_C2_401 a lbco:full_cell_minimum_voltage ;
     rdfs:comment "Corrected from raw cycling data (LFP, 2.5-3.8 V); the LIMS cell record wrongly reports min 3.80 V / max 4.20 V" ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
             sdmxa:unitMeasure unit:V ;
-            dqv:isMeasurementOf ex:voltage ;
+            dqv:isMeasurementOf ex:VOLTAGE ;
             dqv:value 2.5e+00 ] .
 
 ex:PROPERTY_C2_402 a lbco:full_cell_minimum_voltage ;
     rdfs:comment "Corrected from raw cycling data (LFP, 2.5-3.8 V); the LIMS cell record wrongly reports min 3.80 V / max 4.20 V" ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
             sdmxa:unitMeasure unit:V ;
-            dqv:isMeasurementOf ex:voltage ;
+            dqv:isMeasurementOf ex:VOLTAGE ;
             dqv:value 2.5e+00 ] .
 
 ex:PROPERTY_C3_399 a lbco:full_cell_maximum_voltage ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
             sdmxa:unitMeasure unit:V ;
-            dqv:isMeasurementOf ex:voltage ;
+            dqv:isMeasurementOf ex:VOLTAGE ;
             dqv:value 4.2e+00 ] .
 
 ex:PROPERTY_C3_400 a lbco:full_cell_maximum_voltage ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
             sdmxa:unitMeasure unit:V ;
-            dqv:isMeasurementOf ex:voltage ;
+            dqv:isMeasurementOf ex:VOLTAGE ;
             dqv:value 4.2e+00 ] .
 
 ex:PROPERTY_C3_401 a lbco:full_cell_maximum_voltage ;
     rdfs:comment "Corrected from raw cycling data (LFP, 2.5-3.8 V); the LIMS cell record wrongly reports min 3.80 V / max 4.20 V" ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
             sdmxa:unitMeasure unit:V ;
-            dqv:isMeasurementOf ex:voltage ;
+            dqv:isMeasurementOf ex:VOLTAGE ;
             dqv:value 3.8e+00 ] .
 
 ex:PROPERTY_C3_402 a lbco:full_cell_maximum_voltage ;
     rdfs:comment "Corrected from raw cycling data (LFP, 2.5-3.8 V); the LIMS cell record wrongly reports min 3.80 V / max 4.20 V" ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
             sdmxa:unitMeasure unit:V ;
-            dqv:isMeasurementOf ex:voltage ;
+            dqv:isMeasurementOf ex:VOLTAGE ;
             dqv:value 3.8e+00 ] .
 
 ex:SETTING_1_399 a lbco:number_of_spacers ;
     rdfs:comment "Number of 0.5 mm spacers" ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
-            dqv:isMeasurementOf ex:count ;
+            dqv:isMeasurementOf ex:COUNT ;
             dqv:value 3 ] .
 
 ex:SETTING_1_400 a lbco:number_of_spacers ;
     rdfs:comment "Number of 0.5 mm spacers" ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
-            dqv:isMeasurementOf ex:count ;
+            dqv:isMeasurementOf ex:COUNT ;
             dqv:value 3 ] .
 
 ex:SETTING_1_401 a lbco:number_of_spacers ;
     rdfs:comment "Number of 0.5 mm spacers" ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
-            dqv:isMeasurementOf ex:count ;
+            dqv:isMeasurementOf ex:COUNT ;
             dqv:value 3 ] .
 
 ex:SETTING_1_402 a lbco:number_of_spacers ;
     rdfs:comment "Number of 0.5 mm spacers" ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
-            dqv:isMeasurementOf ex:count ;
+            dqv:isMeasurementOf ex:COUNT ;
             dqv:value 3 ] .
 
 ex:SETTING_2_399 a lbco:electrolyte_volume ;
     rdfs:comment "Value and unit: 100 microliters" ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
             sdmxa:unitMeasure unit:MicroL ;
-            dqv:isMeasurementOf ex:volume ;
+            dqv:isMeasurementOf ex:VOLUME ;
             dqv:value 100 ] .
 
 ex:SETTING_2_400 a lbco:electrolyte_volume ;
     rdfs:comment "microliters" ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
             sdmxa:unitMeasure unit:MicroL ;
-            dqv:isMeasurementOf ex:volume ;
+            dqv:isMeasurementOf ex:VOLUME ;
             dqv:value 100 ] .
 
 ex:SETTING_2_401 a lbco:electrolyte_volume ;
     rdfs:comment "microliters" ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
             sdmxa:unitMeasure unit:MicroL ;
-            dqv:isMeasurementOf ex:volume ;
+            dqv:isMeasurementOf ex:VOLUME ;
             dqv:value 100 ] .
 
 ex:SETTING_2_402 a lbco:electrolyte_volume ;
     rdfs:comment "microliters" ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
             sdmxa:unitMeasure unit:MicroL ;
-            dqv:isMeasurementOf ex:volume ;
+            dqv:isMeasurementOf ex:VOLUME ;
             dqv:value 100 ] .
 
 ex:SETTING_3_399 a lbco:temperature ;
     rdfs:comment "degrees Celsius" ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
             sdmxa:unitMeasure unit:DEG_C ;
-            dqv:isMeasurementOf ex:temperatureC ;
+            dqv:isMeasurementOf ex:TEMPERATURE_C ;
             dqv:value 25 ] .
 
 ex:SETTING_3_400 a lbco:temperature ;
     rdfs:comment "degrees Celsius" ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
             sdmxa:unitMeasure unit:DEG_C ;
-            dqv:isMeasurementOf ex:temperatureC ;
+            dqv:isMeasurementOf ex:TEMPERATURE_C ;
             dqv:value 25 ] .
 
 ex:SETTING_3_401 a lbco:temperature ;
     rdfs:comment "degrees Celsius" ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
             sdmxa:unitMeasure unit:DEG_C ;
-            dqv:isMeasurementOf ex:temperatureC ;
+            dqv:isMeasurementOf ex:TEMPERATURE_C ;
             dqv:value 25 ] .
 
 ex:SETTING_3_402 a lbco:temperature ;
     rdfs:comment "degrees Celsius" ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
             sdmxa:unitMeasure unit:DEG_C ;
-            dqv:isMeasurementOf ex:temperatureC ;
+            dqv:isMeasurementOf ex:TEMPERATURE_C ;
             dqv:value 25 ] .
 
 ex:SETTING_4_399 a lbco:charging_current ;
     rdfs:comment "ampere (2.08e-04 A = 0.208 mA, about C/10)" ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
             sdmxa:unitMeasure unit:A ;
-            dqv:isMeasurementOf ex:electricIntensity ;
+            dqv:isMeasurementOf ex:ELECTRIC_CURRENT ;
             dqv:value 2.08e-04 ] .
 
 ex:SETTING_4_400 a lbco:charging_current ;
     rdfs:comment "ampere (2.08e-04 A = 0.208 mA, about C/10)" ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
             sdmxa:unitMeasure unit:A ;
-            dqv:isMeasurementOf ex:electricIntensity ;
+            dqv:isMeasurementOf ex:ELECTRIC_CURRENT ;
             dqv:value 2.08e-04 ] .
 
 ex:SETTING_4_401 a lbco:charging_current ;
     rdfs:comment "ampere (2.08e-04 A = 0.208 mA, about C/10)" ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
             sdmxa:unitMeasure unit:A ;
-            dqv:isMeasurementOf ex:electricIntensity ;
+            dqv:isMeasurementOf ex:ELECTRIC_CURRENT ;
             dqv:value 2.08e-04 ] .
 
 ex:SETTING_4_402 a lbco:charging_current ;
     rdfs:comment "ampere (2.08e-04 A = 0.208 mA, about C/10)" ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
             sdmxa:unitMeasure unit:A ;
-            dqv:isMeasurementOf ex:electricIntensity ;
+            dqv:isMeasurementOf ex:ELECTRIC_CURRENT ;
             dqv:value 2.08e-04 ] .
 
 ex:IFPEN_LIB_AGT_24_10377 a lbco:separator ;
@@ -591,7 +591,7 @@ ex:PROPERTY_C1_399 a lbco:full_cell_capacity ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
             sdmxa:unitMeasure unit:MilliA-HR ;
             dqv:computedOn ex:LIMS_RECORD_CEL_26_399 ;
-            dqv:isMeasurementOf ex:charge ;
+            dqv:isMeasurementOf ex:CHARGE ;
             dqv:value 2.28e+00 ] .
 
 ex:PROPERTY_C1_400 a lbco:full_cell_capacity ;
@@ -599,7 +599,7 @@ ex:PROPERTY_C1_400 a lbco:full_cell_capacity ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
             sdmxa:unitMeasure unit:MilliA-HR ;
             dqv:computedOn ex:LIMS_RECORD_CEL_26_400 ;
-            dqv:isMeasurementOf ex:charge ;
+            dqv:isMeasurementOf ex:CHARGE ;
             dqv:value 2.28e+00 ] .
 
 ex:PROPERTY_C1_401 a lbco:full_cell_capacity ;
@@ -607,7 +607,7 @@ ex:PROPERTY_C1_401 a lbco:full_cell_capacity ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
             sdmxa:unitMeasure unit:MilliA-HR ;
             dqv:computedOn ex:LIMS_RECORD_CEL_26_401 ;
-            dqv:isMeasurementOf ex:charge ;
+            dqv:isMeasurementOf ex:CHARGE ;
             dqv:value 2.09e+00 ] .
 
 ex:PROPERTY_C1_402 a lbco:full_cell_capacity ;
@@ -615,7 +615,7 @@ ex:PROPERTY_C1_402 a lbco:full_cell_capacity ;
     dqv:hasQualityMeasurement [ a dqv:QualityMeasurement ;
             sdmxa:unitMeasure unit:MilliA-HR ;
             dqv:computedOn ex:LIMS_RECORD_CEL_26_402 ;
-            dqv:isMeasurementOf ex:charge ;
+            dqv:isMeasurementOf ex:CHARGE ;
             dqv:value 2.09e+00 ] .
 
 ex:IFPEN_LIB_CEL_26_399 a lbco:full_cell ;
@@ -654,46 +654,46 @@ ex:IFPEN_LIB_PRC_25_321 a lbco:electrolyte ;
         ex:PROPERTY_7_401,
         ex:PROPERTY_7_402 .
 
-ex:charge a dqv:Metric ;
+ex:CHARGE a dqv:Metric ;
     skos:definition "Electric charge (e.g., cell capacity)" ;
     dqv:expectedDataType xsd:double .
 
-ex:composition a dqv:Metric ;
+ex:COMPOSITION a dqv:Metric ;
     skos:definition "Chemical composition, as text" ;
     dqv:expectedDataType xsd:string .
 
-ex:count a dqv:Metric ;
+ex:COUNT a dqv:Metric ;
     skos:definition "Number of items" ;
     dqv:expectedDataType xsd:integer .
 
-ex:electricIntensity a dqv:Metric ;
+ex:ELECTRIC_CURRENT a dqv:Metric ;
     skos:definition "Electric current" ;
     dqv:expectedDataType xsd:double .
 
-ex:length a dqv:Metric ;
+ex:LENGTH a dqv:Metric ;
     skos:definition "Length (e.g., thickness)" ;
     dqv:expectedDataType xsd:double .
 
-ex:temperatureC a dqv:Metric ;
+ex:TEMPERATURE_C a dqv:Metric ;
     skos:definition "Temperature in Celsius" ;
     dqv:expectedDataType xsd:double .
 
-ex:volume a dqv:Metric ;
+ex:VOLUME a dqv:Metric ;
     skos:definition "Volume" ;
     dqv:expectedDataType xsd:double .
 
 ex:HUMAN_1 a lbco:human_agent ;
     lbco:has_ID "girodn" .
 
-ex:surface_area a dqv:Metric ;
-    skos:definition "Area of a surface" ;
+ex:AREA a dqv:Metric ;
+    skos:definition "Area" ;
     dqv:expectedDataType xsd:double .
 
-ex:voltage a dqv:Metric ;
+ex:VOLTAGE a dqv:Metric ;
     skos:definition "Electric potential" ;
     dqv:expectedDataType xsd:double .
 
-ex:ratio a dqv:Metric ;
+ex:RATIO a dqv:Metric ;
     skos:definition "Dimensionless ratio between 0 and 1" ;
     dqv:expectedDataType xsd:double .
 
