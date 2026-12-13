@@ -1,0 +1,139 @@
+@prefix ex: <https://w3id.org/batcat/scenarios/lib_ams_cenn_twin_example#> .
+@prefix frs: <https://w3id.org/batcat/scenarios/lib_surrogate_model_example#> .
+
+@prefix lbco: <https://w3id.org/batcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xs: <http://www.w3.org/2001/XMLSchema#> .
+
+# Draft. Companion of scenarios/lib_surrogate_model_example.ttl (FRS surrogates, NMBU).
+# This file adds another BatCAT ageing surrogate, AMS-CeNN, used after formation in the
+# AAU digital-twin demonstration of BatCAT D5.2, and the digital twin that uses it, as an
+# example for the twinning module. FRS individuals are reused by IRI through the frs: prefix.
+
+<https://w3id.org/batcat/scenarios/lib_ams_cenn_twin_example> a owl:Ontology ;
+  dcterms:title "BatCAT core ontologies: LiB ageing surrogate in a digital twin (AMS-CeNN) example"^^xs:string ;
+  owl:versionInfo "version 0.1.0 (draft)"^^xs:string ;
+  dcterms:modified "2026-12-10"^^xs:string ;
+  owl:imports <https://w3id.org/batcat/higher> ;
+  owl:imports <https://w3id.org/batcat/modelling> ;
+  owl:imports <https://w3id.org/batcat/manufacturing> ;
+  owl:imports <https://w3id.org/batcat/twinning> ;
+  owl:imports <https://w3id.org/batcat/battery> ;
+  owl:imports <https://w3id.org/batcat/scenarios/lib_surrogate_model_example> ;
+  dcterms:creator "Mohamed El Bahnasawi (ORCID 0000-0001-9600-3182)"^^xs:string ;
+  dcterms:license "https://www.gnu.org/licenses/lgpl-3.0.en.html"^^xs:anyURI ;
+  rdfs:comment """The authors acknowledge funding from the European Union's Horizon Europe research and
+innovation programme under grant agreement no. 101137725, Battery Cell Assembly Twin (BatCAT)."""^^xs:string .
+
+### The model ###
+
+ex:AAU_LIB_AMS_CENN_AGEING_TRAJECTORY_MODEL a lbco:model_parametrization ;
+   a lbco:neural_network_model ;
+   a lbco:lib_model ;
+   rdfs:label "AMS-CeNN Ageing-Trajectory Surrogate Model"^^xs:string ;
+   rdfs:comment """A surrogate model for the ageing process that takes as input the first measured ageing
+   cycles of one cell, not the formation signals."""^^xs:string ;
+   rdfs:comment """AMS-CeNN (Auditable Multi-Scale Cellular Neural Network) reads the per-cycle trajectory of four
+   ageing indicators over the first 64 ageing cycles of a cell (discharge capacity, capacity lost to lithium plating,
+   capacity lost to SEI growth, ECM resistance) and forecasts the same four indicators for the following cycles,
+   64 cycles per step, up to cycle 500. A zero-initialised linear path carries the forecast; a cellular (CeNN)
+   path with a bounded retention gate adds a nonlinear correction."""^^xs:string ;
+   lbco:is_data_driven true ;
+   lbco:is_model_for lbco:ageing_process ; # process
+   lbco:is_model_for lbco:full_cell ; # object
+   lbco:has_action_type lbco:PREDICT ;
+   lbco:has_applicability_range_info """Valid only within the conditions of its synthetic training data: the
+   72 formation protocols of the FRS candidate grid (formation charge rate 0.01, 0.5, 1.1, 1.3 C; formation discharge
+   rate 0.01, 0.5, 1.3 C; rest 0.1 or 120 min; 1 to 3 formation cycles), each followed by the fixed FRS ageing protocol
+   (charge 1.8 C to 4.1 V, discharge 1.5 C to 2.5 V) for 500 cycles, simulated with the FRS PyBaMM DFN pipeline as of
+   September 2026. Requires 64 measured ageing cycles of the cell before it can forecast. Trained on noise-free
+   simulations of a single ageing condition; robustness to sensor noise, outliers, missed cycles and one stuck
+   indicator was tested only by corrupting simulated inputs. The configuration used is the one without per-window
+   last-value normalisation. The model reproduces the DFN model, inherits its assumptions, and has not been
+   validated against experimental cells."""^^xs:string ;
+   lbco:has_modelled_length_scale lbco:CELL_SCALE ;
+   lbco:has_modelled_time_scale lbco:INTERMEDIATE_TIME_SCALE ; # TO SEE: chosen because the model is used during production, after formation; confirm against the LBCO time-scale definitions
+   lbco:has_nn_input_dimensionality 2 ; # (64, 4): 64 ageing cycles x 4 indicators
+   lbco:has_nn_output_dimensionality 2 ; # (64, 4): next 64 cycles x 4 indicators, applied in blocks up to cycle 500
+   lbco:is_model_for_system_containing_substance lbco:NMC ,
+                                                 lbco:GRAPHITE ;
+   rdfs:seeAlso "https://doi.org/10.5281/zenodo.21041026"^^xs:anyURI ;
+   rdfs:seeAlso "https://github.com/mohamedelbahnasawi/ams-cenn"^^xs:anyURI .
+
+ex:FRS_GRID_DFN_AGEING_TRAJECTORIES a lbco:data ;
+   rdfs:comment """Per-cycle ageing trajectories (four indicators, 500 cycles) for the 72 protocols of the FRS
+   candidate grid, generated with the FRS pipeline as of September 2026, unchanged (PyBaMM DFN, parameter set of
+   Mohtat et al. 2020). They are the training data of the model and the reference against which the twin's
+   forecasts are compared."""^^xs:string ;
+   lbco:is_generated_by frs:PYBAMM .
+
+ex:SIMULATION_GRID a lbco:simulation ;
+   rdfs:comment "Simulation of formation and 500 ageing cycles for every protocol of the FRS candidate grid"^^xs:string ;
+   lbco:has_participant frs:PYBAMM ;
+   lbco:has_input frs:DFN_MODEL_MOHTAT_2020 ;
+   lbco:has_output ex:FRS_GRID_DFN_AGEING_TRAJECTORIES .
+
+ex:AMS_CENN_MODEL_PARAMETRIZATION_PROCESS a lbco:model_parametrization_process ;
+   lbco:has_input ex:FRS_GRID_DFN_AGEING_TRAJECTORIES ;
+   lbco:has_output ex:AAU_LIB_AMS_CENN_AGEING_TRAJECTORY_MODEL ;
+   rdfs:comment "Trained on the simulated trajectories of the FRS candidate grid"^^xs:string .
+
+ex:AMS_CENN_MODEL_VALIDATION_PROCESS a lbco:model_validation_process ;
+   lbco:has_input ex:AAU_LIB_AMS_CENN_AGEING_TRAJECTORY_MODEL ;
+   lbco:has_input ex:FRS_GRID_DFN_AGEING_TRAJECTORIES ;
+   lbco:has_output ex:AMS_CENN_VALIDATION_STATEMENT ;
+   rdfs:comment """Validated against the PyBaMM DFN model: 8-fold cross-validation grouped by protocol (all cycles of
+   one protocol in the same fold), three seeds, with the 64 input cycles left clean or corrupted by noise, outliers,
+   missed cycles or one stuck indicator."""^^xs:string .
+
+ex:AMS_CENN_VALIDATION_STATEMENT a lbco:statement ;
+   rdfs:comment """Statement on validity against the DFN model only; no experimental validation."""^^xs:string .
+
+### The digital twin that uses the model ###
+
+ex:CELL_UNDER_TEST a lbco:full_cell ;
+   rdfs:comment """One cell formed with the protocol chosen by the engineer from the FRS recommendations.
+   In the current demonstration its measured cycles are stand-ins taken from the DFN simulation."""^^xs:string .
+
+ex:CELL_UNDER_TEST_AGEING a lbco:ageing_process ;
+   lbco:has_participant ex:CELL_UNDER_TEST .
+
+ex:DT_CELL_AGEING_CHECK a lbco:digital_twin_model ;
+   rdfs:label "Post-formation ageing check of one cell"^^xs:string ;
+   rdfs:comment """Digital twin of one cell after formation: it follows the cell's ageing and, from its first
+   64 measured cycles, forecasts the rest of the trajectory with the AMS-CeNN model, so that the cell can be
+   compared with the full DFN simulation of its formation protocol."""^^xs:string ;
+   lbco:represents ex:CELL_UNDER_TEST ,
+                   ex:CELL_UNDER_TEST_AGEING ;
+   lbco:has_generality_level lbco:INDIVIDUAL ;
+   lbco:has_action_type lbco:MONITOR ,
+                        lbco:PREDICT ;
+   rdfs:comment """Synchronised once per completed ageing cycle (TO DO: give lbco:has_synchronization_rate in 1/s
+   for the target cycling protocol)."""^^xs:string .
+
+ex:MEASURED_FIRST_64_CYCLES a lbco:sensor_data ;
+   rdfs:comment """Per-cycle discharge capacity, plating loss, SEI loss and resistance of the cell for ageing cycles 1-64.
+   Stand-in: cycles 1-64 of the DFN run of the chosen protocol."""^^xs:string .
+
+ex:SIMULATION_3 a lbco:simulation ;
+   rdfs:label "Surrogate check of a deployed formation protocol"^^xs:string ;
+   rdfs:comment """After formation with the recommended protocol, the first 64 ageing cycles of the cell are measured.
+   AMS-CeNN forecasts cycles 65-500, and the deviation from the full 500-cycle DFN simulation of the same protocol
+   (the recommender in DFN mode; nRMSE per indicator, in % of its range) decides whether the protocol is accepted,
+   investigated or rejected (decision bands are placeholders). Demonstrated as a step of the BatCAT Camunda 7
+   digital-twin workflow (D5.2), where the step reads precomputed out-of-fold forecast errors (no live inference
+   yet)."""^^xs:string ;
+   lbco:has_participant frs:PYTORCH ;
+   lbco:has_input ex:AAU_LIB_AMS_CENN_AGEING_TRAJECTORY_MODEL ;
+   lbco:has_input ex:DT_CELL_AGEING_CHECK ;
+   lbco:has_input ex:MEASURED_FIRST_64_CYCLES ;
+   lbco:has_input frs:OPTIMAL_FORMATION_PROTOCOL ;
+   lbco:has_input ex:FRS_GRID_DFN_AGEING_TRAJECTORIES ;
+   lbco:has_output ex:DEVIATION_ASSESSMENT .
+
+ex:DEVIATION_ASSESSMENT a lbco:data ;
+   rdfs:comment """Deviation of the forecast for cycles 65-500 from the DFN simulation, per indicator, and the
+   resulting decision (ACCEPT / INVESTIGATE / REJECT)."""^^xs:string .
