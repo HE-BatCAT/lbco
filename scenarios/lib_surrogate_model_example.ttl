@@ -12,11 +12,12 @@
 @prefix xs: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/batcat/scenarios/lib_surrogate_model_example> dcterms:title "BatCAT core ontologies: LiB Surrogate model example"^^xs:string ;
-  owl:versionInfo "version 0.1.3"^^xs:string ;
-  dcterms:modified "2026-12-02"^^xs:string ;
+  owl:versionInfo "version 0.1.4"^^xs:string ;
+  dcterms:modified "2026-12-13"^^xs:string ;
   owl:imports <https://w3id.org/batcat/higher> ;
   owl:imports <https://w3id.org/batcat/modelling> ;
   owl:imports <https://w3id.org/batcat/manufacturing> ;
+  owl:imports <https://w3id.org/batcat/optimization> ;
 #  owl:imports <https://w3id.org/batcat/characterization> ;
   owl:imports <https://w3id.org/batcat/battery> ;
   dcterms:creator "Silvia Chiacchiera (ORCID 0000-0003-0422-7870)"^^xs:string ;
@@ -65,7 +66,7 @@ ex:NMBU_LIB_GRU_FORMATION_TO_AGEING_MODEL a lbco:model_parametrization ;
    lbco:has_nn_input_dimensionality 2; # (256,2) A sequence (256 entries) of Current and Voltage (2 quantities)
    lbco:has_nn_output_dimensionality 2; # Four scalar quantities are produced for two (or more) times
    lbco:is_model_for_system_containing_substance lbco:NMC ,
-   						 lbco:graphite ; # TO DO: ADD LiPF6 in ethylene carbonate (EC)-based carbonate solvent
+   						 lbco:GRAPHITE ; # TO DO: ADD LiPF6 in ethylene carbonate (EC)-based carbonate solvent
    rdfs:seeAlso "https://github.com/HE-BatCAT/formation_recommendation_system"^^xs:anyURI .
 
 ex:GRU_MODEL_PARAMETRIZATION_PROCESS a lbco:model_parametrization_process ;
@@ -128,7 +129,7 @@ ex:NMBU_LIB_PATCH_ATTENTION_FORMATION_TO_AGEING_MODEL a lbco:model_parametrizati
    lbco:has_nn_input_dimensionality 2; # (256,2) A sequence (256 entries) of Current and Voltage (2 quantities)
    lbco:has_nn_output_dimensionality 2; # Four scalar quantities are produced for two (or more) times
    lbco:is_model_for_system_containing_substance lbco:NMC ,
-   						 lbco:graphite ; # TO DO: ADD LiPF6 in ethylene carbonate (EC)-based carbonate solvent
+   						 lbco:GRAPHITE ; # TO DO: ADD LiPF6 in ethylene carbonate (EC)-based carbonate solvent
    rdfs:seeAlso "https://github.com/HE-BatCAT/formation_recommendation_system"^^xs:anyURI .
 
 ex:PATCH_ATTENTION_MODEL_PARAMETRIZATION_PROCESS a lbco:model_parametrization_process ;
