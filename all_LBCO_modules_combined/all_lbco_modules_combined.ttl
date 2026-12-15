@@ -1372,7 +1372,7 @@ lbco:contains_dummy_values a owl:DatatypeProperty ;
 <https://w3id.org/batcat/optimization> a owl:Ontology .
 
 <https://w3id.org/batcat/optimization> dcterms:title "BatCAT core ontologies: module for Optimization, decision support and design"^^xs:string ;
-  owl:versionInfo "version 0.7.0"^^xs:string ;
+  owl:versionInfo "version 0.7.1"^^xs:string ;
   dcterms:modified "2025-12-15"^^xs:string ;
   dcterms:created "2025"^^xs:string ;
   # owl:imports <https://w3id.org/batcat/higher> ;
@@ -1416,18 +1416,21 @@ lbco:optimization_problem a owl:Class ;
     rdfs:subClassOf lbco:problem .
 
 lbco:optimization_method a owl:Class ; # TOSEE: or are they "problem solving methods???"
-    rdfs:label "Optimization method" ;
+    rdfs:label "(obsolete) Optimization method" ;
     rdfs:subClassOf lbco:method ;
+    owl:deprecated true ;
     a owl:DeprecatedClass .
 
 lbco:answer_set_programming a owl:Class ;
     rdfs:label "Answer Set Programming (ASP)" ;
-    rdfs:subClassOf lbco:optimization_method ; # correct??? It is a "logic programming method/paradigm"
+    rdfs:subClassOf lbco:method ;
+#    rdfs:subClassOf lbco:optimization_method ; # correct??? It is a "logic programming method/paradigm"
     rdfs:comment "A logic programming paradigm, tailored to search problems. (See Wikipedia)"^^xs:string .
 
 lbco:multi_criteria_optimization a owl:Class ;
     rdfs:label "Multi Criteria Optimization (MCO)" ;
-    rdfs:subClassOf lbco:optimization_method ;
+    rdfs:subClassOf lbco:method ;
+#    rdfs:subClassOf lbco:optimization_method ;
     rdfs:comment "Mathematical optimization problem, where multiple objective functions (criteria) are simultaneuosly optimized. (See Wikipedia)"^^xs:string .
 
 lbco:mathematical_role a owl:Class ;
